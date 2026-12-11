@@ -1,4 +1,4 @@
-"""Modèles géométriques DIRECT et INVERSE du système 5 barres — À IMPLÉMENTER.
+"""Modèles géométriques DIRECT et INVERSE du système 5 barres.
 
 Les tests test/test_kinematics.py comparent ces fonctions à la simulation MuJoCo
 (headless). Ils ÉCHOUENT tant que les fonctions ne sont pas implémentées.
@@ -21,6 +21,7 @@ Mode d'assemblage attendu (celui du robot, du schéma et de la simulation) :
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
@@ -47,8 +48,37 @@ def forward_kinematics(q1: float, q4: float, geometry: Geometry) -> Optional[Tup
     :return: (x, y) de la pointe du stylo dans R0 (m), ou None si la chaîne ne
              peut pas se fermer pour ces angles (|A2A4| > l2 + l3 ou < |l2 - l3|).
     """
-    # TODO : implémenter le modèle géométrique direct.
-    raise NotImplementedError("forward_kinematics n'est pas encore implémenté")
+    g = geometry
+
+    # 1. Coudes A2 et A4 (A1 en (0, 0), A5 en (l0, 0))
+    x2 = g.l1 * math.cos(q1)
+    y2 = g.l1 * math.sin(q1)
+    x4 = g.l0 + g.l4 * math.cos(q4)
+    y4 = g.l4 * math.sin(q4)
+
+    # 2. A3 est à l2 de A2 et à l3 de A4 : intersection de deux cercles.
+    #    Pas de solution si les cercles ne se coupent pas.
+    d = math.hypot(x4 - x2, y4 - y2)
+    if d > g.l2 + g.l3 or d < abs(g.l2 - g.l3):
+        return None
+
+    # 3. Projection de A3 sur (A2A4) : a le long de A2A4, h la hauteur (Pythagore)
+    a = (g.l2 ** 2 - g.l3 ** 2 + d ** 2) / (2 * d)
+    h = math.sqrt(g.l2 ** 2 - a ** 2)
+
+    # 4. A3 à gauche de A2->A4 : u le long de A2A4, n = u tourné de +90°
+    ux = (x4 - x2) / d
+    uy = (y4 - y2) / d
+    x3 = x2 + a * ux - h * uy
+    y3 = y2 + a * uy + h * ux
+
+    # 5. Stylo décalé de A3 dans le repère de l'avant-bras gauche (u2, v2)
+    u2x = (x3 - x2) / g.l2
+    u2y = (y3 - y2) / g.l2
+    x = x3 + g.pen_dx * u2x - g.pen_dy * u2y
+    y = y3 + g.pen_dx * u2y + g.pen_dy * u2x
+
+    return x, y
 
 
 def inverse_kinematics(x: float, y: float, geometry: Geometry) -> Optional[Tuple[float, float]]:
