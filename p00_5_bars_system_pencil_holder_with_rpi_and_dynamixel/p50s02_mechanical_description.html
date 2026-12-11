@@ -24,6 +24,7 @@
       <script src="../_static/copybutton.js?v=30646c52"></script>
       <script src="../_static/translations.js?v=e6b791cb"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
@@ -62,7 +63,23 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Description mécanique de la plateforme système 5 barres</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Description mécanique de la plateforme système 5 barres</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#presentation-du-mecanisme">Présentation du mécanisme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#repere-et-notations">Repère et notations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#repere-de-travail">Repère de travail</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#longueurs">Longueurs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#angles-commandes">Angles commandés</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#position-du-stylo">Position du stylo</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pourquoi-les-cotes-de-la-cao">Pourquoi les cotes de la CAO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-de-reference-et-debattements">Configuration de référence et débattements</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configuration-de-reference">Configuration de référence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#debattements">Débattements</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p50s00_index.html#description-du-projet">Description du projet</a></li>
 </ul>
@@ -97,9 +114,172 @@
              
   <section id="description-mecanique-de-la-plateforme-systeme-5-barres">
 <span id="mechanical-description"></span><h1>Description mécanique de la plateforme système 5 barres<a class="headerlink" href="#description-mecanique-de-la-plateforme-systeme-5-barres" title="Lien vers cette rubrique"></a></h1>
-<figure class="align-center">
-<img alt="../_images/schema_cinematique.svg" src="../_images/schema_cinematique.svg" />
+<p id="index-0">Notre robot est un système 5 barres qui dessine sur une feuille.
+Cette page décrit sa géométrie et les notations que nous utilisons dans tout le projet.</p>
+<section id="presentation-du-mecanisme">
+<h2>Présentation du mécanisme<a class="headerlink" href="#presentation-du-mecanisme" title="Lien vers cette rubrique"></a></h2>
+<p>Le système 5 barres est un mécanisme plan à deux degrés de liberté.
+Il est formé de cinq segments reliés par des liaisons pivots d’axes parallèles : le bâti, deux bras et deux avant-bras.</p>
+<p>Les deux moteurs Dynamixel AX-12A sont fixés sur le bâti, en <code class="docutils literal notranslate"><span class="pre">A1</span></code> et <code class="docutils literal notranslate"><span class="pre">A5</span></code>.
+Chaque moteur entraîne un bras.
+Les deux avant-bras ne sont pas motorisés, ils se rejoignent en <code class="docutils literal notranslate"><span class="pre">A3</span></code> où la chaîne se referme.
+Le stylo est fixé sur l’avant-bras gauche, un peu décalé par rapport à <code class="docutils literal notranslate"><span class="pre">A3</span></code>.</p>
+<p>En commandant les deux moteurs, on déplace le stylo dans le plan de la feuille.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/schema_cinematique.svg"><img alt="../_images/schema_cinematique.svg" src="../_images/schema_cinematique.svg" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">Schéma cinématique du système 5 barres.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
 </figure>
+</section>
+<section id="repere-et-notations">
+<h2>Repère et notations<a class="headerlink" href="#repere-et-notations" title="Lien vers cette rubrique"></a></h2>
+<section id="repere-de-travail">
+<h3>Repère de travail<a class="headerlink" href="#repere-de-travail" title="Lien vers cette rubrique"></a></h3>
+<p>Toutes les positions sont données dans le repère <code class="docutils literal notranslate"><span class="pre">R0</span></code> du schéma cinématique :</p>
+<ul class="simple">
+<li><p>l’origine est en <code class="docutils literal notranslate"><span class="pre">A1</span></code>, sur l’axe du moteur gauche ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x0</span></code> va de <code class="docutils literal notranslate"><span class="pre">A1</span></code> vers <code class="docutils literal notranslate"><span class="pre">A5</span></code> ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y0</span></code> va vers le stylo ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">z0</span></code> est vers le haut, parallèle aux axes des pivots.</p></li>
+</ul>
+<p>Dans le code, les longueurs sont en mètres et les angles en radians.
+Dans cette page, nous les donnons en millimètres et en degrés pour que ce soit plus lisible.</p>
+</section>
+<section id="longueurs">
+<h3>Longueurs<a class="headerlink" href="#longueurs" title="Lien vers cette rubrique"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 20.0%" />
+<col style="width: 45.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Notation</p></th>
+<th class="head"><p>Segment</p></th>
+<th class="head"><p>Rôle</p></th>
+<th class="head"><p>Valeur</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">l0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A1A5</span></code></p></td>
+<td><p>bâti, entre les axes des deux moteurs</p></td>
+<td><p>137,98 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">l1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A1A2</span></code></p></td>
+<td><p>bras gauche, entraîné par le moteur gauche</p></td>
+<td><p>80 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">l2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A2A3</span></code></p></td>
+<td><p>avant-bras gauche, porte le stylo</p></td>
+<td><p>157 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">l3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A4A3</span></code></p></td>
+<td><p>avant-bras droit</p></td>
+<td><p>147 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">l4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A5A4</span></code></p></td>
+<td><p>bras droit, entraîné par le moteur droit</p></td>
+<td><p>79 mm</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="angles-commandes">
+<h3>Angles commandés<a class="headerlink" href="#angles-commandes" title="Lien vers cette rubrique"></a></h3>
+<p>Les deux angles commandés sont <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code>.
+Ce sont des angles <strong>absolus</strong>, mesurés par rapport à <code class="docutils literal notranslate"><span class="pre">x0</span></code> :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">q1</span></code> est l’angle du bras gauche <code class="docutils literal notranslate"><span class="pre">A1A2</span></code> ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q4</span></code> est l’angle du bras droit <code class="docutils literal notranslate"><span class="pre">A5A4</span></code>.</p></li>
+</ul>
+<p>Les angles aux pivots <code class="docutils literal notranslate"><span class="pre">A2</span></code>, <code class="docutils literal notranslate"><span class="pre">A3</span></code> et <code class="docutils literal notranslate"><span class="pre">A4</span></code> ne sont pas commandés.
+Ils dépendent de <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code>, parce que la chaîne doit rester fermée.</p>
+</section>
+<section id="position-du-stylo">
+<h3>Position du stylo<a class="headerlink" href="#position-du-stylo" title="Lien vers cette rubrique"></a></h3>
+<p>Le stylo n’est pas en <code class="docutils literal notranslate"><span class="pre">A3</span></code>, il est fixé sur l’avant-bras gauche.
+Sa position est donnée dans un repère lié à cet avant-bras :</p>
+<ul class="simple">
+<li><p>l’origine est en <code class="docutils literal notranslate"><span class="pre">A3</span></code> ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x2</span></code> va de <code class="docutils literal notranslate"><span class="pre">A2</span></code> vers <code class="docutils literal notranslate"><span class="pre">A3</span></code> ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y2</span></code> est à gauche de l’avant-bras (<code class="docutils literal notranslate"><span class="pre">y2</span> <span class="pre">=</span> <span class="pre">z0</span> <span class="pre">^</span> <span class="pre">x2</span></code>).</p></li>
+</ul>
+<p>Dans ce repère, le stylo est à <code class="docutils literal notranslate"><span class="pre">pen_dx</span> <span class="pre">=</span> <span class="pre">-16</span> <span class="pre">mm</span></code> et <code class="docutils literal notranslate"><span class="pre">pen_dy</span> <span class="pre">=</span> <span class="pre">+21</span> <span class="pre">mm</span></code> : 16 mm avant <code class="docutils literal notranslate"><span class="pre">A3</span></code> le long de l’avant-bras, et 21 mm vers l’extérieur.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Si on confond le stylo avec <code class="docutils literal notranslate"><span class="pre">A3</span></code>, on se trompe de <span class="math notranslate nohighlight">\(\sqrt{16^2 + 21^2} \approx 26{,}4\)</span> mm sur la position du stylo.
+Les tests du modèle direct détectent cette erreur.</p>
+</div>
+</section>
+</section>
+<section id="pourquoi-les-cotes-de-la-cao">
+<h2>Pourquoi les cotes de la CAO<a class="headerlink" href="#pourquoi-les-cotes-de-la-cao" title="Lien vers cette rubrique"></a></h2>
+<p>Les longueurs du tableau sont celles mesurées sur la CAO fournie.
+Elles ne sont pas égales aux cotes théoriques du schéma d’origine du cours (<code class="docutils literal notranslate"><span class="pre">l1</span> <span class="pre">=</span> <span class="pre">l4</span> <span class="pre">=</span> <span class="pre">80</span> <span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">l2</span> <span class="pre">=</span> <span class="pre">l3</span> <span class="pre">=</span> <span class="pre">146,3</span> <span class="pre">mm</span></code>).
+Avec les cotes théoriques, les pièces 3D ne se referment pas en <code class="docutils literal notranslate"><span class="pre">A3</span></code>.
+C’est pour ça que la simulation, l’URDF et les tests utilisent les cotes de la CAO.</p>
+<p>Ces valeurs sont écrites à un seul endroit, le fichier <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code> du paquet <code class="docutils literal notranslate"><span class="pre">five_bars_description</span></code> :</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Code source 51 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code> — la géométrie utilisée par tout le projet</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">geometry</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">l0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.13798</span><span class="w">          </span><span class="c1"># |A1A5| bâti</span>
+<span class="w">  </span><span class="nt">l1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.080000</span><span class="w">          </span><span class="c1"># |A1A2| bras gauche  (link1)</span>
+<span class="w">  </span><span class="nt">l2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.157000</span><span class="w">          </span><span class="c1"># |A2A3| avant-bras gauche (link2, porte le stylo)</span>
+<span class="w">  </span><span class="nt">l3</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.147000</span><span class="w">          </span><span class="c1"># |A4A3| avant-bras droit (link3)</span>
+<span class="w">  </span><span class="nt">l4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.079000</span><span class="w">          </span><span class="c1"># |A5A4| bras droit (link4)</span>
+<span class="w">  </span><span class="c1"># Décalage du stylo dans le repère de link2 (origine A3, x2 suivant A2-&gt;A3,</span>
+<span class="w">  </span><span class="c1"># y2 = z0 ^ x2, i.e. à gauche de A2-&gt;A3). Mesuré sur l'alésage Ø12 du porte-stylo.</span>
+<span class="w">  </span><span class="nt">pen_dx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-0.016000</span><span class="w">     </span><span class="c1"># le stylo est 16 mm "avant" A3 le long de A2A3</span>
+<span class="w">  </span><span class="nt">pen_dy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.021000</span><span class="w">      </span><span class="c1"># et 21 mm sur le côté gauche (vers l'extérieur)</span>
+<span class="w">  </span><span class="nt">pen_z</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.048</span><span class="w">          </span><span class="c1"># hauteur de la pointe (cosmétique, le modèle est plan)</span>
+
+<span class="c1"># Configuration de l'assemblage CAO (état initial "home" de la simulation).</span>
+<span class="c1"># q1, q4 : angles ABSOLUS des bras par rapport à x0 (convention du schéma).</span>
+<span class="c1"># joint_A2, joint_A4 : angles RELATIFS des pivots passifs (avant-bras / bras),</span>
+<span class="c1"># approximatifs : la simulation referme exactement la chaîne au démarrage.</span>
+<span class="nt">reference_configuration</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">q1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.5707963</span><span class="w">         </span><span class="c1"># 90.00°</span>
+<span class="w">  </span><span class="nt">q4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.1504938</span><span class="w">         </span><span class="c1"># 65.92°</span>
+<span class="w">  </span><span class="nt">joint_A2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-0.68923</span><span class="w">    </span><span class="c1"># -39.49° (link2 à 50.51° absolu)</span>
+<span class="w">  </span><span class="nt">joint_A4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.91962</span><span class="w">     </span><span class="c1">#  52.69° (link3 à 118.61° absolu)</span>
+
+<span class="c1"># Débattements des actionneurs (Dynamixel AX-12A) en angle absolu q1, q4</span>
+<span class="nt">limits</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">q1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.5236</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2.9671</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># [30°, 170°]</span>
+<span class="w">  </span><span class="nt">q4</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.1745</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2.6180</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># [10°, 150°]</span>
+</pre></div>
+</div>
+</div>
+<p>Le modèle MuJoCo et l’URDF sont générés à partir de ce fichier.
+Pour utiliser les cotes mesurées sur notre robot, il suffit de modifier ce fichier puis de relancer <code class="docutils literal notranslate"><span class="pre">tools/generate_models.py</span></code>.</p>
+</section>
+<section id="configuration-de-reference-et-debattements">
+<h2>Configuration de référence et débattements<a class="headerlink" href="#configuration-de-reference-et-debattements" title="Lien vers cette rubrique"></a></h2>
+<section id="configuration-de-reference">
+<h3>Configuration de référence<a class="headerlink" href="#configuration-de-reference" title="Lien vers cette rubrique"></a></h3>
+<p>Au démarrage de la simulation, le robot est dans la position de l’assemblage CAO : <code class="docutils literal notranslate"><span class="pre">q1</span> <span class="pre">=</span> <span class="pre">90°</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span> <span class="pre">=</span> <span class="pre">65,92°</span></code>.
+Le stylo est alors en (73,45 mm ; 202,20 mm) dans <code class="docutils literal notranslate"><span class="pre">R0</span></code>.
+C’est cette position que vérifie le test <code class="docutils literal notranslate"><span class="pre">test_home_pen_position_matches_cad</span></code>.</p>
+</section>
+<section id="debattements">
+<h3>Débattements<a class="headerlink" href="#debattements" title="Lien vers cette rubrique"></a></h3>
+<p>Les angles des moteurs sont limités :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">q1</span></code> entre 30° et 170° ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q4</span></code> entre 10° et 150°.</p></li>
+</ul>
+<p>Ces limites sont dans <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code> (section <code class="docutils literal notranslate"><span class="pre">limits</span></code>), pour des servomoteurs Dynamixel AX-12A.
+Nous devrons les vérifier sur le robot réel.</p>
+</section>
+</section>
 </section>
 
 
