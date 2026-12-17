@@ -1,0 +1,401 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modèles géométriques du système 5 barres &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Ubuntu &amp; RPi &amp; ROS2" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html" />
+    <link rel="prev" title="Génération de la description URDF du système 5 barres" href="p50s03_urdf.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s02_mechanical_description.html">Description mécanique de la plateforme système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Modèles géométriques du système 5 barres</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#modele-geometrique-direct">Modèle géométrique direct</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#les-coudes-a2-et-a4">1. Les coudes A2 et A4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#la-chaine-peut-elle-se-fermer">2. La chaîne peut-elle se fermer ?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#position-de-a3-par-rapport-a-a2a4">3. Position de A3 par rapport à A2A4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choix-du-mode-d-assemblage">4. Choix du mode d’assemblage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#position-du-stylo">5. Position du stylo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#exemple-la-configuration-de-reference">Exemple : la configuration de référence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#implementation">Implémentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verification-par-les-tests">Vérification par les tests</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p50s00_index.html#description-du-projet">Description du projet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+      <li class="breadcrumb-item active">Modèles géométriques du système 5 barres</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s04_kinematics.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="modeles-geometriques-du-systeme-5-barres">
+<span id="kinematics-models"></span><h1>Modèles géométriques du système 5 barres<a class="headerlink" href="#modeles-geometriques-du-systeme-5-barres" title="Lien vers cette rubrique"></a></h1>
+<p id="index-0">Les modèles géométriques font le lien entre les angles des deux moteurs et la position du stylo.
+Les notations (points, longueurs, angles, repère <code class="docutils literal notranslate"><span class="pre">R0</span></code>) sont celles de la page <a class="reference internal" href="p50s02_mechanical_description.html"><span class="doc">Description mécanique de la plateforme système 5 barres</span></a>.</p>
+<section id="modele-geometrique-direct">
+<h2>Modèle géométrique direct<a class="headerlink" href="#modele-geometrique-direct" title="Lien vers cette rubrique"></a></h2>
+<p>Le modèle direct répond à la question : si les moteurs sont à <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code>, où est le stylo ?
+On part des deux moteurs, on remonte chaque bras jusqu’à son coude, puis on cherche le point <code class="docutils literal notranslate"><span class="pre">A3</span></code> où les deux avant-bras se rejoignent.
+Il reste ensuite à passer de <code class="docutils literal notranslate"><span class="pre">A3</span></code> au stylo.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/modele_direct.svg"><img alt="../_images/modele_direct.svg" src="../_images/modele_direct.svg" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Construction du modèle direct, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<section id="les-coudes-a2-et-a4">
+<h3>1. Les coudes A2 et A4<a class="headerlink" href="#les-coudes-a2-et-a4" title="Lien vers cette rubrique"></a></h3>
+<p>Chaque bras tourne autour de son moteur, <code class="docutils literal notranslate"><span class="pre">A1</span></code> en <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code> et <code class="docutils literal notranslate"><span class="pre">A5</span></code> en <code class="docutils literal notranslate"><span class="pre">(l0,</span> <span class="pre">0)</span></code>.
+Les coudes s’obtiennent en coordonnées polaires :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A_2 = \begin{pmatrix} l_1 \cos q_1 \\ l_1 \sin q_1 \end{pmatrix}
+\qquad
+A_4 = \begin{pmatrix} l_0 + l_4 \cos q_4 \\ l_4 \sin q_4 \end{pmatrix}\end{split}\]</div>
+</section>
+<section id="la-chaine-peut-elle-se-fermer">
+<h3>2. La chaîne peut-elle se fermer ?<a class="headerlink" href="#la-chaine-peut-elle-se-fermer" title="Lien vers cette rubrique"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">A3</span></code> est à <code class="docutils literal notranslate"><span class="pre">l2</span></code> de <code class="docutils literal notranslate"><span class="pre">A2</span></code> et à <code class="docutils literal notranslate"><span class="pre">l3</span></code> de <code class="docutils literal notranslate"><span class="pre">A4</span></code> : c’est l’intersection de deux cercles.
+Tout dépend de la distance entre leurs centres :</p>
+<div class="math notranslate nohighlight">
+\[d = \| \overrightarrow{A_2 A_4} \|\]</div>
+<p>Les deux cercles ne se coupent que si :</p>
+<div class="math notranslate nohighlight">
+\[|l_2 - l_3| \le d \le l_2 + l_3\]</div>
+<p>Si <code class="docutils literal notranslate"><span class="pre">d</span></code> est trop grand, les avant-bras sont trop courts pour se rejoindre.
+Si <code class="docutils literal notranslate"><span class="pre">d</span></code> est trop petit, un cercle est entièrement dans l’autre.
+Dans ces deux cas, il n’y a pas de solution et la fonction le signale (<code class="docutils literal notranslate"><span class="pre">std::nullopt</span></code> en C++, <code class="docutils literal notranslate"><span class="pre">None</span></code> en Python).</p>
+</section>
+<section id="position-de-a3-par-rapport-a-a2a4">
+<h3>3. Position de A3 par rapport à A2A4<a class="headerlink" href="#position-de-a3-par-rapport-a-a2a4" title="Lien vers cette rubrique"></a></h3>
+<p>On projette <code class="docutils literal notranslate"><span class="pre">A3</span></code> en <code class="docutils literal notranslate"><span class="pre">H</span></code> sur la droite <code class="docutils literal notranslate"><span class="pre">(A2A4)</span></code>.
+On note <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">A2H</span></code> et <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">HA3</span></code>, ce qui coupe <code class="docutils literal notranslate"><span class="pre">d</span></code> en <code class="docutils literal notranslate"><span class="pre">a</span></code> et <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">-</span> <span class="pre">a</span></code>.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/intersection_cercles.svg"><img alt="../_images/intersection_cercles.svg" src="../_images/intersection_cercles.svg" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Intersection des deux cercles, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>Les triangles <code class="docutils literal notranslate"><span class="pre">A2HA3</span></code> et <code class="docutils literal notranslate"><span class="pre">A4HA3</span></code> sont rectangles en <code class="docutils literal notranslate"><span class="pre">H</span></code> :</p>
+<div class="math notranslate nohighlight">
+\[a^2 + h^2 = l_2^2
+\qquad
+(d - a)^2 + h^2 = l_3^2\]</div>
+<p>En soustrayant les deux équations, <code class="docutils literal notranslate"><span class="pre">h</span></code> disparaît :</p>
+<div class="math notranslate nohighlight">
+\[a = \frac{l_2^2 - l_3^2 + d^2}{2d}
+\qquad
+h = \sqrt{l_2^2 - a^2}\]</div>
+</section>
+<section id="choix-du-mode-d-assemblage">
+<h3>4. Choix du mode d’assemblage<a class="headerlink" href="#choix-du-mode-d-assemblage" title="Lien vers cette rubrique"></a></h3>
+<p>Les deux cercles se coupent en deux points, un de chaque côté de <code class="docutils literal notranslate"><span class="pre">(A2A4)</span></code> : <code class="docutils literal notranslate"><span class="pre">A3</span></code> et <code class="docutils literal notranslate"><span class="pre">A3'</span></code> sur la figure du point 3.
+Notre robot travaille avec <code class="docutils literal notranslate"><span class="pre">A3</span></code> à gauche du vecteur <code class="docutils literal notranslate"><span class="pre">A2→A4</span></code>, c’est-à-dire le coude vers le haut, loin du bâti.
+Avec <code class="docutils literal notranslate"><span class="pre">u</span></code> le vecteur unitaire de <code class="docutils literal notranslate"><span class="pre">A2</span></code> vers <code class="docutils literal notranslate"><span class="pre">A4</span></code> et <code class="docutils literal notranslate"><span class="pre">n</span></code> ce vecteur tourné de +90° :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\vec{u} = \frac{\overrightarrow{A_2 A_4}}{d} = \begin{pmatrix} u_x \\ u_y \end{pmatrix}
+\qquad
+\vec{n} = \begin{pmatrix} -u_y \\ u_x \end{pmatrix}
+\qquad
+A_3 = A_2 + a\,\vec{u} + h\,\vec{n}\end{split}\]</div>
+<p><em>Remarque :</em> prendre <code class="docutils literal notranslate"><span class="pre">-h</span></code> donnerait l’autre mode d’assemblage.</p>
+</section>
+<section id="position-du-stylo">
+<h3>5. Position du stylo<a class="headerlink" href="#position-du-stylo" title="Lien vers cette rubrique"></a></h3>
+<p>Le stylo est fixé sur l’avant-bras gauche, décalé par rapport à <code class="docutils literal notranslate"><span class="pre">A3</span></code>.
+On construit le repère de cet avant-bras de la même façon qu’au point 4 :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\vec{u}_2 = \frac{\overrightarrow{A_2 A_3}}{l_2}
+\qquad
+\vec{v}_2 = \begin{pmatrix} -u_{2y} \\ u_{2x} \end{pmatrix}
+\qquad
+P = A_3 + \mathrm{pen\_dx}\,\vec{u}_2 + \mathrm{pen\_dy}\,\vec{v}_2\end{split}\]</div>
+</section>
+<section id="exemple-la-configuration-de-reference">
+<h3>Exemple : la configuration de référence<a class="headerlink" href="#exemple-la-configuration-de-reference" title="Lien vers cette rubrique"></a></h3>
+<p>Pour vérifier le calcul à la main, voici les valeurs intermédiaires pour <code class="docutils literal notranslate"><span class="pre">q1</span> <span class="pre">=</span> <span class="pre">90°</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span> <span class="pre">=</span> <span class="pre">65,92°</span></code> :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Grandeur</p></th>
+<th class="head"><p>Valeur</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A2</span></code></p></td>
+<td><p>(0 ; 80) mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A4</span></code></p></td>
+<td><p>(170,21 ; 72,12) mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d</span></code></p></td>
+<td><p>170,40 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span></code> et <code class="docutils literal notranslate"><span class="pre">h</span></code></p></td>
+<td><p>94,12 mm et 125,66 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A3</span></code></p></td>
+<td><p>(99,83 ; 201,18) mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">P</span></code></p></td>
+<td><p>(73,44 ; 202,18) mm</p></td>
+</tr>
+</tbody>
+</table>
+<p>On retrouve la même position dans la simulation MuJoCo.
+L’interface <code class="docutils literal notranslate"><span class="pre">direct_gui</span></code> démarre dans la configuration de référence et affiche la position du stylo mesurée dans la simulation :</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/simulation_modele_direct.png"><img alt="../_images/simulation_modele_direct.png" src="../_images/simulation_modele_direct.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Simulation MuJoCo dans la configuration de référence : le stylo est en (73,44 ; 202,18) mm, comme dans le calcul, et la boucle est bien fermée en <code class="docutils literal notranslate"><span class="pre">A3</span></code>.</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p><em>Remarque :</em> la position du stylo mesurée sur la CAO est (73,45 ; 202,20) mm.
+L’écart vient des arrondis de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code> : les tests, eux, prennent la géométrie dans le modèle de simulation.</p>
+</section>
+<section id="implementation">
+<h3>Implémentation<a class="headerlink" href="#implementation" title="Lien vers cette rubrique"></a></h3>
+<p>Le modèle direct est écrit en C++ et en Python, avec les mêmes étapes et les mêmes noms de variables :</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code source 52 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code> — modèle direct en C++</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">PenPosition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">forwardKinematics</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">JointAngles</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// 1. Coudes A2 et A4 (A1 en (0, 0), A5 en (l0, 0))</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q1</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q1</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">x4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q4</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q4</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 2. A3 est à l2 de A2 et à l3 de A4 : intersection de deux cercles.</span>
+<span class="w">  </span><span class="c1">//    Pas de solution si les cercles ne se coupent pas.</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hypot</span><span class="p">(</span><span class="n">x4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">y4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y2</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 3. Projection de A3 sur (A2A4) : a le long de A2A4, h la hauteur (Pythagore)</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 4. A3 à gauche de A2-&gt;A4 : u le long de A2A4, n = u tourné de +90°</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ux</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">uy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">y4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">x3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ux</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">uy</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">uy</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ux</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 5. Stylo décalé de A3 dans le repère de l'avant-bras gauche (u2, v2)</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">u2x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">u2y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">y3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">pen_dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u2x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">pen_dy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u2y</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">pen_dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u2y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">pen_dy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u2x</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">PenPosition</span><span class="p">{</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">};</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code source 53 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> — modèle direct en Python</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">forward_kinematics</span><span class="p">(</span><span class="n">q1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">q4</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Modèle géométrique direct.</span>
+
+<span class="sd">    :param q1: angle absolu du bras gauche (rad)</span>
+<span class="sd">    :param q4: angle absolu du bras droit (rad)</span>
+<span class="sd">    :param geometry: paramètres géométriques</span>
+<span class="sd">    :return: (x, y) de la pointe du stylo dans R0 (m), ou None si la chaîne ne</span>
+<span class="sd">             peut pas se fermer pour ces angles (|A2A4| &gt; l2 + l3 ou &lt; |l2 - l3|).</span>
+<span class="sd">    """</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">geometry</span>
+
+    <span class="c1"># 1. Coudes A2 et A4 (A1 en (0, 0), A5 en (l0, 0))</span>
+    <span class="n">x2</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">q1</span><span class="p">)</span>
+    <span class="n">y2</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">q1</span><span class="p">)</span>
+    <span class="n">x4</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">q4</span><span class="p">)</span>
+    <span class="n">y4</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">q4</span><span class="p">)</span>
+
+    <span class="c1"># 2. A3 est à l2 de A2 et à l3 de A4 : intersection de deux cercles.</span>
+    <span class="c1">#    Pas de solution si les cercles ne se coupent pas.</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x4</span> <span class="o">-</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y4</span> <span class="o">-</span> <span class="n">y2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="c1"># 3. Projection de A3 sur (A2A4) : a le long de A2A4, h la hauteur (Pythagore)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">d</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">a</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="c1"># 4. A3 à gauche de A2-&gt;A4 : u le long de A2A4, n = u tourné de +90°</span>
+    <span class="n">ux</span> <span class="o">=</span> <span class="p">(</span><span class="n">x4</span> <span class="o">-</span> <span class="n">x2</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">uy</span> <span class="o">=</span> <span class="p">(</span><span class="n">y4</span> <span class="o">-</span> <span class="n">y2</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">x3</span> <span class="o">=</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">ux</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">uy</span>
+    <span class="n">y3</span> <span class="o">=</span> <span class="n">y2</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">uy</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">ux</span>
+
+    <span class="c1"># 5. Stylo décalé de A3 dans le repère de l'avant-bras gauche (u2, v2)</span>
+    <span class="n">u2x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">x2</span><span class="p">)</span> <span class="o">/</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span>
+    <span class="n">u2y</span> <span class="o">=</span> <span class="p">(</span><span class="n">y3</span> <span class="o">-</span> <span class="n">y2</span><span class="p">)</span> <span class="o">/</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x3</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dx</span> <span class="o">*</span> <span class="n">u2x</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dy</span> <span class="o">*</span> <span class="n">u2y</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">y3</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dx</span> <span class="o">*</span> <span class="n">u2y</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dy</span> <span class="o">*</span> <span class="n">u2x</span>
+
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="verification-par-les-tests">
+<h3>Vérification par les tests<a class="headerlink" href="#verification-par-les-tests" title="Lien vers cette rubrique"></a></h3>
+<p>Les tests comparent notre modèle à la simulation MuJoCo : on commande les moteurs simulés, on lit la position du stylo dans la simulation, et on la compare au résultat de notre fonction, à 0,1 mm près.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Ce qu’il vérifie</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HomeConfiguration</span></code></p></td>
+<td><p>la position du stylo dans la configuration de référence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MatchesMujocoSimulation</span></code></p></td>
+<td><p>16 configurations, <code class="docutils literal notranslate"><span class="pre">q1</span></code> de 90° à 150° et <code class="docutils literal notranslate"><span class="pre">q4</span></code> de 20° à 80°</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PenOffsetIsTakenIntoAccount</span></code></p></td>
+<td><p>la distance entre <code class="docutils literal notranslate"><span class="pre">A3</span></code> et le stylo, pour détecter un oubli du décalage</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnassemblableConfigurationReturnsNullopt</span></code></p></td>
+<td><p>une configuration possible a une solution, une configuration impossible n’en a pas</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les 4 tests passent, en C++ comme en Python :</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/tests_modele_direct.png"><img alt="../_images/tests_modele_direct.png" src="../_images/tests_modele_direct.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Tests du modèle direct dans le conteneur Docker : 4 tests en C++ (Google Test), puis 4 en Python (unittest).</span><a class="headerlink" href="#id6" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p50s03_urdf.html" class="btn btn-neutral float-left" title="Génération de la description URDF du système 5 barres" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html" class="btn btn-neutral float-right" title="Ubuntu &amp; RPi &amp; ROS2" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="600" viewBox="0 0 680 600" font-family="sans-serif">
+  <rect width="680" height="600" fill="#ffffff"/>
+  <line x1="100" y1="520" x2="376" y2="520" stroke="#5F5E5A" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="520" x2="100" y2="360" stroke="#7F77DD" stroke-width="4" stroke-linecap="round"/>
+  <line x1="376" y1="520" x2="440" y2="376" stroke="#7F77DD" stroke-width="4" stroke-linecap="round"/>
+  <line x1="100" y1="360" x2="300" y2="118" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/>
+  <line x1="440" y1="376" x2="300" y2="118" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="360" x2="440" y2="376" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="288" y1="369" x2="300" y2="118" stroke="#D85A30" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="300" y1="118" x2="247" y2="116" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M130 520 A30 30 0 0 0 100 490" fill="none" stroke="#5F5E5A" stroke-width="1"/>
+  <path d="M406 520 A30 30 0 0 0 388 493" fill="none" stroke="#5F5E5A" stroke-width="1"/>
+  <circle cx="100" cy="520" r="5" fill="#2C2C2A"/>
+  <circle cx="376" cy="520" r="5" fill="#2C2C2A"/>
+  <circle cx="100" cy="360" r="4" fill="#534AB7"/>
+  <circle cx="440" cy="376" r="4" fill="#534AB7"/>
+  <circle cx="300" cy="118" r="4" fill="#0F6E56"/>
+  <circle cx="288" cy="369" r="3" fill="#D85A30"/>
+  <circle cx="247" cy="116" r="6" fill="#D85A30"/>
+  <g fill="#2C2C2A" font-size="14" font-weight="500">
+    <text x="100" y="550" text-anchor="middle">A1</text>
+    <text x="376" y="550" text-anchor="middle">A5</text>
+    <text x="88" y="356" text-anchor="end">A2</text>
+    <text x="452" y="372">A4</text>
+    <text x="312" y="110">A3</text>
+    <text x="236" y="108" text-anchor="end">P (stylo)</text>
+  </g>
+  <g fill="#444441" font-size="12">
+    <text x="280" y="392" text-anchor="middle">H</text>
+    <text x="140" y="500">q1</text>
+    <text x="414" y="508">q4</text>
+    <text x="238" y="540" text-anchor="middle">l0</text>
+    <text x="88" y="444" text-anchor="end">l1</text>
+    <text x="420" y="456">l4</text>
+    <text x="184" y="232" text-anchor="end">l2</text>
+    <text x="386" y="244">l3</text>
+    <text x="190" y="384" text-anchor="middle">a</text>
+    <text x="372" y="396" text-anchor="middle">d = |A2A4|</text>
+    <text x="306" y="256">h</text>
+    <text x="72" y="584">bras motorisés</text>
+    <text x="232" y="584">avant-bras</text>
+    <text x="362" y="584">tracés de construction</text>
+  </g>
+  <line x1="40" y1="580" x2="64" y2="580" stroke="#7F77DD" stroke-width="4" stroke-linecap="round"/>
+  <line x1="200" y1="580" x2="224" y2="580" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="580" x2="354" y2="580" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="5 4"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" font-family="sans-serif">
+  <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2C2C2A"/></marker></defs>
+  <rect width="720" height="470" fill="#ffffff"/>
+  <circle cx="230.0" cy="240.0" r="196.2" fill="none" stroke="#7F77DD" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <circle cx="442.8" cy="249.9" r="183.8" fill="none" stroke="#1D9E75" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <line x1="230.0" y1="240.0" x2="442.8" y2="249.9" stroke="#5F5E5A" stroke-width="1.5"/>
+  <line x1="230.0" y1="240.0" x2="354.8" y2="88.5" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/>
+  <line x1="442.8" y1="249.9" x2="354.8" y2="88.5" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/>
+  <line x1="230.0" y1="240.0" x2="340.3" y2="402.4" stroke="#B4B2A9" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="442.8" y1="249.9" x2="340.3" y2="402.4" stroke="#B4B2A9" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="354.8" y1="88.5" x2="340.3" y2="402.4" stroke="#D85A30" stroke-width="1" stroke-dasharray="5 4"/>
+  <polyline points="356.5,245.9 356.9,236.9 347.9,236.5" fill="none" stroke="#D85A30" stroke-width="1"/>
+  <line x1="230.0" y1="240.0" x2="264.0" y2="241.6" stroke="#2C2C2A" stroke-width="1.8" marker-end="url(#fl)"/>
+  <text x="262.0" y="233.6" font-size="13" font-style="italic" fill="#2C2C2A">u</text>
+  <line x1="230.0" y1="240.0" x2="231.6" y2="206.0" stroke="#2C2C2A" stroke-width="1.8" marker-end="url(#fl)"/>
+  <text x="215.6" y="202.0" font-size="13" font-style="italic" fill="#2C2C2A">n</text>
+  <circle cx="230.0" cy="240.0" r="4.5" fill="#534AB7"/>
+  <circle cx="442.8" cy="249.9" r="4.5" fill="#534AB7"/>
+  <circle cx="354.8" cy="88.5" r="5" fill="#0F6E56"/>
+  <circle cx="340.3" cy="402.4" r="4" fill="#B4B2A9"/>
+  <circle cx="347.5" cy="245.4" r="3.5" fill="#D85A30"/>
+  <g fill="#2C2C2A" font-size="14" font-weight="500" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="218.0" y="234.0" text-anchor="end">A2</text>
+    <text x="454.8" y="243.9">A4</text>
+    <text x="364.8" y="78.5">A3 (retenu)</text>
+    <text x="350.3" y="420.4" fill="#888780">A3&#8242; (autre mode)</text>
+    <text x="343.5" y="267.4" text-anchor="middle">H</text>
+  </g>
+  <g fill="#444441" font-size="13" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="288.8" y="262.7" text-anchor="middle">a</text>
+    <text x="395.1" y="267.6" text-anchor="middle">d &#8722; a</text>
+    <text x="359.2" y="167.0">h</text>
+    <text x="280.4" y="164.3" text-anchor="end">l2</text>
+    <text x="408.8" y="169.2">l3</text>
+    <text x="43.6" y="397.0" fill="#534AB7">cercle de centre A2, rayon l2</text>
+    <text x="525.5" y="418.9" fill="#0F6E56">cercle de centre A4, rayon l3</text>
+  </g>
+</svg>
