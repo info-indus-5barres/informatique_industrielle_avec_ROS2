@@ -77,6 +77,14 @@
 <li class="toctree-l4"><a class="reference internal" href="#verification-par-les-tests">Vérification par les tests</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#modele-geometrique-inverse">Modèle géométrique inverse</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#etape-1-le-stylo-vu-depuis-a2">Étape 1 : le stylo vu depuis A2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-2-trouver-a2-puis-q1">Étape 2 : trouver A2, puis q1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-3-trouver-a3">Étape 3 : trouver A3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etape-4-trouver-a4-puis-q4">Étape 4 : trouver A4, puis q4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">Exemple : la configuration de référence</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="p50s00_index.html#description-du-projet">Description du projet</a></li>
@@ -119,11 +127,11 @@ Les notations (points, longueurs, angles, repère <code class="docutils literal 
 <p>Le modèle direct répond à la question : si les moteurs sont à <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code>, où est le stylo ?
 On part des deux moteurs, on remonte chaque bras jusqu’à son coude, puis on cherche le point <code class="docutils literal notranslate"><span class="pre">A3</span></code> où les deux avant-bras se rejoignent.
 Il reste ensuite à passer de <code class="docutils literal notranslate"><span class="pre">A3</span></code> au stylo.</p>
-<figure class="align-center" id="id1">
+<figure class="align-center" id="id2">
 <a class="reference internal image-reference" href="../_images/modele_direct.svg"><img alt="../_images/modele_direct.svg" src="../_images/modele_direct.svg" style="width: 70%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Construction du modèle direct, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Construction du modèle direct, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <section id="les-coudes-a2-et-a4">
@@ -152,11 +160,11 @@ Dans ces deux cas, il n’y a pas de solution et la fonction le signale (<code c
 <h3>3. Position de A3 par rapport à A2A4<a class="headerlink" href="#position-de-a3-par-rapport-a-a2a4" title="Lien vers cette rubrique"></a></h3>
 <p>On projette <code class="docutils literal notranslate"><span class="pre">A3</span></code> en <code class="docutils literal notranslate"><span class="pre">H</span></code> sur la droite <code class="docutils literal notranslate"><span class="pre">(A2A4)</span></code>.
 On note <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">A2H</span></code> et <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">HA3</span></code>, ce qui coupe <code class="docutils literal notranslate"><span class="pre">d</span></code> en <code class="docutils literal notranslate"><span class="pre">a</span></code> et <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">-</span> <span class="pre">a</span></code>.</p>
-<figure class="align-center" id="id2">
+<figure class="align-center" id="id3">
 <a class="reference internal image-reference" href="../_images/intersection_cercles.svg"><img alt="../_images/intersection_cercles.svg" src="../_images/intersection_cercles.svg" style="width: 70%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Intersection des deux cercles, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Intersection des deux cercles, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <p>Les triangles <code class="docutils literal notranslate"><span class="pre">A2HA3</span></code> et <code class="docutils literal notranslate"><span class="pre">A4HA3</span></code> sont rectangles en <code class="docutils literal notranslate"><span class="pre">H</span></code> :</p>
@@ -230,11 +238,11 @@ P = A_3 + \mathrm{pen\_dx}\,\vec{u}_2 + \mathrm{pen\_dy}\,\vec{v}_2\end{split}\]
 </table>
 <p>On retrouve la même position dans la simulation MuJoCo.
 L’interface <code class="docutils literal notranslate"><span class="pre">direct_gui</span></code> démarre dans la configuration de référence et affiche la position du stylo mesurée dans la simulation :</p>
-<figure class="align-center" id="id3">
+<figure class="align-center" id="id4">
 <a class="reference internal image-reference" href="../_images/simulation_modele_direct.png"><img alt="../_images/simulation_modele_direct.png" src="../_images/simulation_modele_direct.png" style="width: 90%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Simulation MuJoCo dans la configuration de référence : le stylo est en (73,44 ; 202,18) mm, comme dans le calcul, et la boucle est bien fermée en <code class="docutils literal notranslate"><span class="pre">A3</span></code>.</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Simulation MuJoCo dans la configuration de référence : le stylo est en (73,44 ; 202,18) mm, comme dans le calcul, et la boucle est bien fermée en <code class="docutils literal notranslate"><span class="pre">A3</span></code>.</span><a class="headerlink" href="#id4" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <p><em>Remarque :</em> la position du stylo mesurée sur la CAO est (73,45 ; 202,20) mm.
@@ -243,8 +251,8 @@ L’écart vient des arrondis de <code class="docutils literal notranslate"><spa
 <section id="implementation">
 <h3>Implémentation<a class="headerlink" href="#implementation" title="Lien vers cette rubrique"></a></h3>
 <p>Le modèle direct est écrit en C++ et en Python, avec les mêmes étapes et les mêmes noms de variables :</p>
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-number">Code source 52 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code> — modèle direct en C++</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code source 52 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code> — modèle direct en C++</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">PenPosition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">forwardKinematics</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">JointAngles</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="c1">// 1. Coudes A2 et A4 (A1 en (0, 0), A5 en (l0, 0))</span>
@@ -281,8 +289,8 @@ L’écart vient des arrondis de <code class="docutils literal notranslate"><spa
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-number">Code source 53 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> — modèle direct en Python</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code source 53 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> — modèle direct en Python</span><a class="headerlink" href="#id6" title="Lien vers ce code"></a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">forward_kinematics</span><span class="p">(</span><span class="n">q1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">q4</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""Modèle géométrique direct.</span>
 
@@ -356,13 +364,146 @@ L’écart vient des arrondis de <code class="docutils literal notranslate"><spa
 </tbody>
 </table>
 <p>Les 4 tests passent, en C++ comme en Python :</p>
-<figure class="align-center" id="id6">
+<figure class="align-center" id="id7">
 <a class="reference internal image-reference" href="../_images/tests_modele_direct.png"><img alt="../_images/tests_modele_direct.png" src="../_images/tests_modele_direct.png" style="width: 70%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Tests du modèle direct dans le conteneur Docker : 4 tests en C++ (Google Test), puis 4 en Python (unittest).</span><a class="headerlink" href="#id6" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Tests du modèle direct dans le conteneur Docker : 4 tests en C++ (Google Test), puis 4 en Python (unittest).</span><a class="headerlink" href="#id7" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
+</section>
+</section>
+<section id="modele-geometrique-inverse">
+<h2>Modèle géométrique inverse<a class="headerlink" href="#modele-geometrique-inverse" title="Lien vers cette rubrique"></a></h2>
+<p>Le modèle inverse répond à la question inverse : pour mettre le stylo en <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">=</span> <span class="pre">(x,</span> <span class="pre">y)</span></code>, à quels angles <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code> faut-il placer les moteurs ?
+C’est lui qu’utilise le nœud de dessin : on choisit les points à tracer, et le modèle inverse donne les consignes des moteurs.</p>
+<p>L’idée est de remonter la chaîne à partir du stylo.
+Le stylo est fixé sur l’avant-bras gauche : la chaîne <code class="docutils literal notranslate"><span class="pre">A1</span> <span class="pre">→</span> <span class="pre">A2</span> <span class="pre">→</span> <span class="pre">P</span></code> se comporte comme un bras à deux segments, ce qui donne <code class="docutils literal notranslate"><span class="pre">A2</span></code> et <code class="docutils literal notranslate"><span class="pre">q1</span></code>.
+On en déduit <code class="docutils literal notranslate"><span class="pre">A3</span></code>, puis <code class="docutils literal notranslate"><span class="pre">A4</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code> par la chaîne droite <code class="docutils literal notranslate"><span class="pre">A5</span> <span class="pre">→</span> <span class="pre">A4</span> <span class="pre">→</span> <span class="pre">A3</span></code>.</p>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../_images/modele_inverse.svg"><img alt="../_images/modele_inverse.svg" src="../_images/modele_inverse.svg" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 19 </span><span class="caption-text">Construction du modèle inverse, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id8" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<section id="etape-1-le-stylo-vu-depuis-a2">
+<h3>Étape 1 : le stylo vu depuis A2<a class="headerlink" href="#etape-1-le-stylo-vu-depuis-a2" title="Lien vers cette rubrique"></a></h3>
+<p>Dans le repère de l’avant-bras gauche (origine <code class="docutils literal notranslate"><span class="pre">A2</span></code>, axe <code class="docutils literal notranslate"><span class="pre">u2</span></code> vers <code class="docutils literal notranslate"><span class="pre">A3</span></code>), le stylo est à une position fixe : <code class="docutils literal notranslate"><span class="pre">(l2</span> <span class="pre">+</span> <span class="pre">pen_dx,</span> <span class="pre">pen_dy)</span></code>.
+La distance <code class="docutils literal notranslate"><span class="pre">A2P</span></code> et l’angle entre <code class="docutils literal notranslate"><span class="pre">A2A3</span></code> et <code class="docutils literal notranslate"><span class="pre">A2P</span></code> sont donc des constantes du robot :</p>
+<div class="math notranslate nohighlight">
+\[r = \| \overrightarrow{A_2 P} \| = \sqrt{(l_2 + \mathrm{pen\_dx})^2 + \mathrm{pen\_dy}^2}
+\qquad
+\varphi = \operatorname{atan2}(\mathrm{pen\_dy},\ l_2 + \mathrm{pen\_dx})\]</div>
+<p>Pour notre robot, <code class="docutils literal notranslate"><span class="pre">r</span></code> vaut 142,56 mm et <code class="docutils literal notranslate"><span class="pre">φ</span></code> vaut 8,47° : le stylo est un peu à gauche de l’axe de l’avant-bras.</p>
+</section>
+<section id="etape-2-trouver-a2-puis-q1">
+<h3>Étape 2 : trouver A2, puis q1<a class="headerlink" href="#etape-2-trouver-a2-puis-q1" title="Lien vers cette rubrique"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">A2</span></code> est à <code class="docutils literal notranslate"><span class="pre">l1</span></code> de <code class="docutils literal notranslate"><span class="pre">A1</span></code> et à <code class="docutils literal notranslate"><span class="pre">r</span></code> de <code class="docutils literal notranslate"><span class="pre">P</span></code> : c’est encore une intersection de deux cercles, comme dans le modèle direct.
+Avec <code class="docutils literal notranslate"><span class="pre">D</span></code> la distance de <code class="docutils literal notranslate"><span class="pre">A1</span></code> au stylo :</p>
+<div class="math notranslate nohighlight">
+\[D = \| \overrightarrow{A_1 P} \| = \sqrt{x^2 + y^2}\]</div>
+<p>Le point est atteignable par le bras gauche seulement si :</p>
+<div class="math notranslate nohighlight">
+\[|l_1 - r| \le D \le l_1 + r\]</div>
+<p>Sinon, il n’y a pas de solution.
+C’est aussi le cas si <code class="docutils literal notranslate"><span class="pre">D</span> <span class="pre">=</span> <span class="pre">0</span></code> : le stylo serait sur l’axe du moteur gauche.</p>
+<p>On projette <code class="docutils literal notranslate"><span class="pre">A2</span></code> en <code class="docutils literal notranslate"><span class="pre">H1</span></code> sur la droite <code class="docutils literal notranslate"><span class="pre">(A1P)</span></code> et on applique Pythagore deux fois, exactement comme pour <code class="docutils literal notranslate"><span class="pre">A3</span></code> dans le modèle direct :</p>
+<div class="math notranslate nohighlight">
+\[a = \frac{l_1^2 - r^2 + D^2}{2D}
+\qquad
+h = \sqrt{l_1^2 - a^2}\]</div>
+<p>Notre robot travaille avec <code class="docutils literal notranslate"><span class="pre">A2</span></code> à gauche du vecteur <code class="docutils literal notranslate"><span class="pre">A1→P</span></code>.
+Avec <code class="docutils literal notranslate"><span class="pre">w</span></code> le vecteur unitaire de <code class="docutils literal notranslate"><span class="pre">A1</span></code> vers <code class="docutils literal notranslate"><span class="pre">P</span></code> et <code class="docutils literal notranslate"><span class="pre">n1</span></code> ce vecteur tourné de +90° :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\vec{w} = \frac{\overrightarrow{A_1 P}}{D} = \begin{pmatrix} w_x \\ w_y \end{pmatrix}
+\qquad
+\vec{n}_1 = \begin{pmatrix} -w_y \\ w_x \end{pmatrix}
+\qquad
+A_2 = A_1 + a\,\vec{w} + h\,\vec{n}_1\end{split}\]</div>
+<p>L’angle du moteur gauche est alors l’angle de <code class="docutils literal notranslate"><span class="pre">A1A2</span></code> :</p>
+<div class="math notranslate nohighlight">
+\[q_1 = \operatorname{atan2}(y_{A_2},\ x_{A_2})\]</div>
+</section>
+<section id="etape-3-trouver-a3">
+<h3>Étape 3 : trouver A3<a class="headerlink" href="#etape-3-trouver-a3" title="Lien vers cette rubrique"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">A2P</span></code> fait un angle <code class="docutils literal notranslate"><span class="pre">φ</span></code> avec l’avant-bras <code class="docutils literal notranslate"><span class="pre">A2A3</span></code>.
+On connaît la direction de <code class="docutils literal notranslate"><span class="pre">A2P</span></code>, il suffit donc de retirer <code class="docutils literal notranslate"><span class="pre">φ</span></code> pour avoir celle de l’avant-bras :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\theta_2 = \operatorname{atan2}(y - y_{A_2},\ x - x_{A_2}) - \varphi
+\qquad
+A_3 = A_2 + l_2 \begin{pmatrix} \cos \theta_2 \\ \sin \theta_2 \end{pmatrix}\end{split}\]</div>
+</section>
+<section id="etape-4-trouver-a4-puis-q4">
+<h3>Étape 4 : trouver A4, puis q4<a class="headerlink" href="#etape-4-trouver-a4-puis-q4" title="Lien vers cette rubrique"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">A4</span></code> est à <code class="docutils literal notranslate"><span class="pre">l4</span></code> de <code class="docutils literal notranslate"><span class="pre">A5</span></code> et à <code class="docutils literal notranslate"><span class="pre">l3</span></code> de <code class="docutils literal notranslate"><span class="pre">A3</span></code> : troisième intersection de deux cercles.
+Avec <code class="docutils literal notranslate"><span class="pre">E</span></code> la distance de <code class="docutils literal notranslate"><span class="pre">A5</span></code> à <code class="docutils literal notranslate"><span class="pre">A3</span></code> :</p>
+<div class="math notranslate nohighlight">
+\[E = \| \overrightarrow{A_5 A_3} \|
+\qquad
+|l_4 - l_3| \le E \le l_4 + l_3\]</div>
+<p>Si cette condition n’est pas respectée, le bras droit ne peut pas rejoindre <code class="docutils literal notranslate"><span class="pre">A3</span></code> : pas de solution.
+Sinon, avec <code class="docutils literal notranslate"><span class="pre">H2</span></code> la projection de <code class="docutils literal notranslate"><span class="pre">A4</span></code> sur <code class="docutils literal notranslate"><span class="pre">(A5A3)</span></code> :</p>
+<div class="math notranslate nohighlight">
+\[b = \frac{l_4^2 - l_3^2 + E^2}{2E}
+\qquad
+k = \sqrt{l_4^2 - b^2}\]</div>
+<p>Cette fois, <code class="docutils literal notranslate"><span class="pre">A4</span></code> doit être à <strong>droite</strong> du vecteur <code class="docutils literal notranslate"><span class="pre">A5→A3</span></code>, d’où le signe moins :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\vec{e} = \frac{\overrightarrow{A_5 A_3}}{E} = \begin{pmatrix} e_x \\ e_y \end{pmatrix}
+\qquad
+\vec{n}_2 = \begin{pmatrix} -e_y \\ e_x \end{pmatrix}
+\qquad
+A_4 = A_5 + b\,\vec{e} - k\,\vec{n}_2\end{split}\]</div>
+<p>L’angle du moteur droit est l’angle de <code class="docutils literal notranslate"><span class="pre">A5A4</span></code> :</p>
+<div class="math notranslate nohighlight">
+\[q_4 = \operatorname{atan2}(y_{A_4},\ x_{A_4} - l_0)\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">atan2</span></code> renvoie directement des angles dans <code class="docutils literal notranslate"><span class="pre">]-π,</span> <span class="pre">π]</span></code>, comme demandé par la spécification.</p>
+</section>
+<section id="id1">
+<h3>Exemple : la configuration de référence<a class="headerlink" href="#id1" title="Lien vers cette rubrique"></a></h3>
+<p>En partant de la position du stylo trouvée par le modèle direct, on doit retrouver <code class="docutils literal notranslate"><span class="pre">q1</span> <span class="pre">=</span> <span class="pre">90°</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span> <span class="pre">=</span> <span class="pre">65,92°</span></code> :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Grandeur</p></th>
+<th class="head"><p>Valeur</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">P</span></code> (donné)</p></td>
+<td><p>(73,44 ; 202,18) mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">r</span></code> et <code class="docutils literal notranslate"><span class="pre">φ</span></code></p></td>
+<td><p>142,56 mm et 8,47°</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></td>
+<td><p>215,11 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span></code> et <code class="docutils literal notranslate"><span class="pre">h</span></code></p></td>
+<td><p>75,19 mm et 27,31 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A2</span></code> et <code class="docutils literal notranslate"><span class="pre">q1</span></code></p></td>
+<td><p>(0 ; 80) mm et 90,00°</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">θ2</span></code> et <code class="docutils literal notranslate"><span class="pre">A3</span></code></p></td>
+<td><p>50,52° et (99,83 ; 201,18) mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>204,76 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">b</span></code> et <code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
+<td><p>64,85 mm et 45,11 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A4</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code></p></td>
+<td><p>(170,21 ; 72,12) mm et 65,92°</p></td>
+</tr>
+</tbody>
+</table>
+<p>On retrouve bien les mêmes points <code class="docutils literal notranslate"><span class="pre">A2</span></code>, <code class="docutils literal notranslate"><span class="pre">A3</span></code> et <code class="docutils literal notranslate"><span class="pre">A4</span></code> que dans le modèle direct.</p>
 </section>
 </section>
 </section>
