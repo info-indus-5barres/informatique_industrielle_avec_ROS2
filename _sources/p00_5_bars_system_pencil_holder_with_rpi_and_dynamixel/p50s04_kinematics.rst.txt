@@ -352,4 +352,48 @@ En partant de la position du stylo trouvée par le modèle direct, on doit retro
 
 On retrouve bien les mêmes points ``A2``, ``A3`` et ``A4`` que dans le modèle direct.
 
-.. Implémentation et tests du modèle inverse : à ajouter avec l'Issue 6
+Implémentation
+==============
+
+Le modèle inverse suit les quatre étapes ci-dessus, avec les mêmes noms de variables, en C++ et en Python :
+
+.. literalinclude:: ../../../../mujoco/five_bars_ws/src/five_bars_kinematics/src/kinematics.cpp
+   :language: cpp
+   :start-at: std::optional<JointAngles> inverseKinematics
+   :end-before: }  // namespace five_bars_kinematics
+   :caption: ``five_bars_kinematics/src/kinematics.cpp`` — modèle inverse en C++
+
+.. literalinclude:: ../../../../mujoco/five_bars_ws/src/five_bars_kinematics/five_bars_kinematics/kinematics.py
+   :language: python
+   :pyobject: inverse_kinematics
+   :caption: ``five_bars_kinematics/kinematics.py`` — modèle inverse en Python
+
+Les tests ``D == 0`` et ``E == 0`` évitent une division par zéro quand un point est sur l'axe d'un moteur.
+
+Vérification par les tests
+==========================
+
+Comme pour le modèle direct, les tests s'appuient sur la simulation MuJoCo :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Test
+     - Ce qu'il vérifie
+   * - ``MatchesMujocoSimulation``
+     - sur les 16 configurations du modèle direct, on lit le stylo dans la simulation et on retrouve les angles des moteurs à 0,001 rad près
+   * - ``ReachesTargetsInSimulation``
+     - 12 cibles de la zone de dessin (``x`` de 20 à 80 mm, ``y`` de 130 à 170 mm) : les angles calculés sont envoyés aux moteurs simulés, et le stylo arrive à moins de 0,5 mm de la cible
+   * - ``InverseOfForwardIsIdentity``
+     - le modèle inverse appliqué au résultat du modèle direct redonne les angles de départ, à 1e-9 rad près
+   * - ``UnreachablePointReturnsNullopt``
+     - un point de la zone de dessin a une solution, un point trop loin et le point ``A1`` n'en ont pas
+
+Les 4 tests passent, en C++ comme en Python :
+
+.. figure:: resources/img/tests_modele_inverse.png
+   :align: center
+   :width: 60%
+
+   Tests du modèle inverse dans le conteneur Docker : 4 tests en C++ (Google Test), puis 4 en Python (unittest).

@@ -83,6 +83,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#etape-3-trouver-a3">Étape 3 : trouver A3</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#etape-4-trouver-a4-puis-q4">Étape 4 : trouver A4, puis q4</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id1">Exemple : la configuration de référence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">Implémentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">Vérification par les tests</a></li>
 </ul>
 </li>
 </ul>
@@ -127,11 +129,11 @@ Les notations (points, longueurs, angles, repère <code class="docutils literal 
 <p>Le modèle direct répond à la question : si les moteurs sont à <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code>, où est le stylo ?
 On part des deux moteurs, on remonte chaque bras jusqu’à son coude, puis on cherche le point <code class="docutils literal notranslate"><span class="pre">A3</span></code> où les deux avant-bras se rejoignent.
 Il reste ensuite à passer de <code class="docutils literal notranslate"><span class="pre">A3</span></code> au stylo.</p>
-<figure class="align-center" id="id2">
+<figure class="align-center" id="id4">
 <a class="reference internal image-reference" href="../_images/modele_direct.svg"><img alt="../_images/modele_direct.svg" src="../_images/modele_direct.svg" style="width: 70%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Construction du modèle direct, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Construction du modèle direct, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id4" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <section id="les-coudes-a2-et-a4">
@@ -160,11 +162,11 @@ Dans ces deux cas, il n’y a pas de solution et la fonction le signale (<code c
 <h3>3. Position de A3 par rapport à A2A4<a class="headerlink" href="#position-de-a3-par-rapport-a-a2a4" title="Lien vers cette rubrique"></a></h3>
 <p>On projette <code class="docutils literal notranslate"><span class="pre">A3</span></code> en <code class="docutils literal notranslate"><span class="pre">H</span></code> sur la droite <code class="docutils literal notranslate"><span class="pre">(A2A4)</span></code>.
 On note <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">A2H</span></code> et <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">HA3</span></code>, ce qui coupe <code class="docutils literal notranslate"><span class="pre">d</span></code> en <code class="docutils literal notranslate"><span class="pre">a</span></code> et <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">-</span> <span class="pre">a</span></code>.</p>
-<figure class="align-center" id="id3">
+<figure class="align-center" id="id5">
 <a class="reference internal image-reference" href="../_images/intersection_cercles.svg"><img alt="../_images/intersection_cercles.svg" src="../_images/intersection_cercles.svg" style="width: 70%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Intersection des deux cercles, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Intersection des deux cercles, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id5" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <p>Les triangles <code class="docutils literal notranslate"><span class="pre">A2HA3</span></code> et <code class="docutils literal notranslate"><span class="pre">A4HA3</span></code> sont rectangles en <code class="docutils literal notranslate"><span class="pre">H</span></code> :</p>
@@ -238,11 +240,11 @@ P = A_3 + \mathrm{pen\_dx}\,\vec{u}_2 + \mathrm{pen\_dy}\,\vec{v}_2\end{split}\]
 </table>
 <p>On retrouve la même position dans la simulation MuJoCo.
 L’interface <code class="docutils literal notranslate"><span class="pre">direct_gui</span></code> démarre dans la configuration de référence et affiche la position du stylo mesurée dans la simulation :</p>
-<figure class="align-center" id="id4">
+<figure class="align-center" id="id6">
 <a class="reference internal image-reference" href="../_images/simulation_modele_direct.png"><img alt="../_images/simulation_modele_direct.png" src="../_images/simulation_modele_direct.png" style="width: 90%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Simulation MuJoCo dans la configuration de référence : le stylo est en (73,44 ; 202,18) mm, comme dans le calcul, et la boucle est bien fermée en <code class="docutils literal notranslate"><span class="pre">A3</span></code>.</span><a class="headerlink" href="#id4" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Simulation MuJoCo dans la configuration de référence : le stylo est en (73,44 ; 202,18) mm, comme dans le calcul, et la boucle est bien fermée en <code class="docutils literal notranslate"><span class="pre">A3</span></code>.</span><a class="headerlink" href="#id6" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <p><em>Remarque :</em> la position du stylo mesurée sur la CAO est (73,45 ; 202,20) mm.
@@ -251,8 +253,8 @@ L’écart vient des arrondis de <code class="docutils literal notranslate"><spa
 <section id="implementation">
 <h3>Implémentation<a class="headerlink" href="#implementation" title="Lien vers cette rubrique"></a></h3>
 <p>Le modèle direct est écrit en C++ et en Python, avec les mêmes étapes et les mêmes noms de variables :</p>
-<div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-number">Code source 52 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code> — modèle direct en C++</span><a class="headerlink" href="#id5" title="Lien vers ce code"></a></div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Code source 52 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code> — modèle direct en C++</span><a class="headerlink" href="#id7" title="Lien vers ce code"></a></div>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">PenPosition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">forwardKinematics</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">JointAngles</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="c1">// 1. Coudes A2 et A4 (A1 en (0, 0), A5 en (l0, 0))</span>
@@ -289,8 +291,8 @@ L’écart vient des arrondis de <code class="docutils literal notranslate"><spa
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id6">
-<div class="code-block-caption"><span class="caption-number">Code source 53 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> — modèle direct en Python</span><a class="headerlink" href="#id6" title="Lien vers ce code"></a></div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Code source 53 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> — modèle direct en Python</span><a class="headerlink" href="#id8" title="Lien vers ce code"></a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">forward_kinematics</span><span class="p">(</span><span class="n">q1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">q4</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""Modèle géométrique direct.</span>
 
@@ -364,11 +366,11 @@ L’écart vient des arrondis de <code class="docutils literal notranslate"><spa
 </tbody>
 </table>
 <p>Les 4 tests passent, en C++ comme en Python :</p>
-<figure class="align-center" id="id7">
+<figure class="align-center" id="id9">
 <a class="reference internal image-reference" href="../_images/tests_modele_direct.png"><img alt="../_images/tests_modele_direct.png" src="../_images/tests_modele_direct.png" style="width: 70%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Tests du modèle direct dans le conteneur Docker : 4 tests en C++ (Google Test), puis 4 en Python (unittest).</span><a class="headerlink" href="#id7" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Tests du modèle direct dans le conteneur Docker : 4 tests en C++ (Google Test), puis 4 en Python (unittest).</span><a class="headerlink" href="#id9" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 </section>
@@ -380,11 +382,11 @@ C’est lui qu’utilise le nœud de dessin : on choisit les points à tracer, e
 <p>L’idée est de remonter la chaîne à partir du stylo.
 Le stylo est fixé sur l’avant-bras gauche : la chaîne <code class="docutils literal notranslate"><span class="pre">A1</span> <span class="pre">→</span> <span class="pre">A2</span> <span class="pre">→</span> <span class="pre">P</span></code> se comporte comme un bras à deux segments, ce qui donne <code class="docutils literal notranslate"><span class="pre">A2</span></code> et <code class="docutils literal notranslate"><span class="pre">q1</span></code>.
 On en déduit <code class="docutils literal notranslate"><span class="pre">A3</span></code>, puis <code class="docutils literal notranslate"><span class="pre">A4</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code> par la chaîne droite <code class="docutils literal notranslate"><span class="pre">A5</span> <span class="pre">→</span> <span class="pre">A4</span> <span class="pre">→</span> <span class="pre">A3</span></code>.</p>
-<figure class="align-center" id="id8">
+<figure class="align-center" id="id10">
 <a class="reference internal image-reference" href="../_images/modele_inverse.svg"><img alt="../_images/modele_inverse.svg" src="../_images/modele_inverse.svg" style="width: 70%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 19 </span><span class="caption-text">Construction du modèle inverse, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id8" title="Lien vers cette image"></a></p>
+<p><span class="caption-number">Fig. 19 </span><span class="caption-text">Construction du modèle inverse, à l’échelle, dans la configuration de référence.</span><a class="headerlink" href="#id10" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <section id="etape-1-le-stylo-vu-depuis-a2">
@@ -504,6 +506,157 @@ A_4 = A_5 + b\,\vec{e} - k\,\vec{n}_2\end{split}\]</div>
 </tbody>
 </table>
 <p>On retrouve bien les mêmes points <code class="docutils literal notranslate"><span class="pre">A2</span></code>, <code class="docutils literal notranslate"><span class="pre">A3</span></code> et <code class="docutils literal notranslate"><span class="pre">A4</span></code> que dans le modèle direct.</p>
+</section>
+<section id="id2">
+<h3>Implémentation<a class="headerlink" href="#id2" title="Lien vers cette rubrique"></a></h3>
+<p>Le modèle inverse suit les quatre étapes ci-dessus, avec les mêmes noms de variables, en C++ et en Python :</p>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">Code source 54 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code> — modèle inverse en C++</span><a class="headerlink" href="#id11" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">JointAngles</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inverseKinematics</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PenPosition</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// 1. Le stylo vu depuis A2 : distance r et angle phi constants</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">px</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">pen_dx</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hypot</span><span class="p">(</span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">pen_dy</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">phi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">atan2</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">pen_dy</span><span class="p">,</span><span class="w"> </span><span class="n">px</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 2. A2 est à l1 de A1 et à r de P : intersection de deux cercles.</span>
+<span class="w">  </span><span class="c1">//    Pas de solution si les cercles ne se coupent pas (ou si P est sur A1).</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hypot</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">D</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">D</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">D</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">//    A2 à gauche de A1-&gt;P : w le long de A1P, n1 = w tourné de +90°</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">wx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">D</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">wy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">D</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">wx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">wy</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">wy</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">wx</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">q1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">atan2</span><span class="p">(</span><span class="n">y2</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 3. Direction de l'avant-bras gauche : celle de A2P moins phi</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">theta2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">atan2</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y2</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">phi</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">x3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">theta2</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">theta2</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 4. A4 est à l4 de A5 et à l3 de A3 : intersection de deux cercles</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hypot</span><span class="p">(</span><span class="n">x3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l0</span><span class="p">,</span><span class="w"> </span><span class="n">y3</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">E</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">E</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">//    A4 à droite de A5-&gt;A3 : e le long de A5A3, n2 = e tourné de +90°, d'où -k</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">E</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y3</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">E</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">x4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ex</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ey</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ey</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ex</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">q4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">atan2</span><span class="p">(</span><span class="n">y4</span><span class="p">,</span><span class="w"> </span><span class="n">x4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l0</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">JointAngles</span><span class="p">{</span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="n">q4</span><span class="p">};</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">Code source 55 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> — modèle inverse en Python</span><a class="headerlink" href="#id12" title="Lien vers ce code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">inverse_kinematics</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Modèle géométrique inverse.</span>
+
+<span class="sd">    :param x: abscisse de la pointe du stylo dans R0 (m)</span>
+<span class="sd">    :param y: ordonnée de la pointe du stylo dans R0 (m)</span>
+<span class="sd">    :param geometry: paramètres géométriques</span>
+<span class="sd">    :return: (q1, q4) en rad, dans ]-pi, pi], ou None si le point n'est pas atteignable.</span>
+
+<span class="sd">    Indice : le stylo étant rigidement lié à link2, la chaîne A1 -&gt; A2 -&gt; P est un</span>
+<span class="sd">    bras plan à 2 segments de longueurs l1 et |A2P|. Une fois A2 trouvé, on en déduit</span>
+<span class="sd">    A3, puis A4 (et q4) par la chaîne droite A5 -&gt; A4 -&gt; A3.</span>
+<span class="sd">    """</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">geometry</span>
+
+    <span class="c1"># 1. Le stylo vu depuis A2 : distance r et angle phi constants</span>
+    <span class="n">px</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dx</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">px</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">pen_dy</span><span class="p">)</span>
+    <span class="n">phi</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">pen_dy</span><span class="p">,</span> <span class="n">px</span><span class="p">)</span>
+
+    <span class="c1"># 2. A2 est à l1 de A1 et à r de P : intersection de deux cercles.</span>
+    <span class="c1">#    Pas de solution si les cercles ne se coupent pas (ou si P est sur A1).</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">D</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">D</span> <span class="o">&gt;</span> <span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">+</span> <span class="n">r</span> <span class="ow">or</span> <span class="n">D</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">-</span> <span class="n">r</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">r</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">D</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">D</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l1</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">a</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="c1">#    A2 à gauche de A1-&gt;P : w le long de A1P, n1 = w tourné de +90°</span>
+    <span class="n">wx</span> <span class="o">=</span> <span class="n">x</span> <span class="o">/</span> <span class="n">D</span>
+    <span class="n">wy</span> <span class="o">=</span> <span class="n">y</span> <span class="o">/</span> <span class="n">D</span>
+    <span class="n">x2</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">wx</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">wy</span>
+    <span class="n">y2</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">wy</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">wx</span>
+    <span class="n">q1</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y2</span><span class="p">,</span> <span class="n">x2</span><span class="p">)</span>
+
+    <span class="c1"># 3. Direction de l'avant-bras gauche : celle de A2P moins phi</span>
+    <span class="n">theta2</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">y2</span><span class="p">,</span> <span class="n">x</span> <span class="o">-</span> <span class="n">x2</span><span class="p">)</span> <span class="o">-</span> <span class="n">phi</span>
+    <span class="n">x3</span> <span class="o">=</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta2</span><span class="p">)</span>
+    <span class="n">y3</span> <span class="o">=</span> <span class="n">y2</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta2</span><span class="p">)</span>
+
+    <span class="c1"># 4. A4 est à l4 de A5 et à l3 de A3 : intersection de deux cercles</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span><span class="p">,</span> <span class="n">y3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">E</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">E</span> <span class="o">&gt;</span> <span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">+</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span> <span class="ow">or</span> <span class="n">E</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">E</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">E</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">b</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="c1">#    A4 à droite de A5-&gt;A3 : e le long de A5A3, n2 = e tourné de +90°, d'où -k</span>
+    <span class="n">ex</span> <span class="o">=</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span><span class="p">)</span> <span class="o">/</span> <span class="n">E</span>
+    <span class="n">ey</span> <span class="o">=</span> <span class="n">y3</span> <span class="o">/</span> <span class="n">E</span>
+    <span class="n">x4</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">ex</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">ey</span>
+    <span class="n">y4</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="n">ey</span> <span class="o">-</span> <span class="n">k</span> <span class="o">*</span> <span class="n">ex</span>
+    <span class="n">q4</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y4</span><span class="p">,</span> <span class="n">x4</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">q1</span><span class="p">,</span> <span class="n">q4</span>
+</pre></div>
+</div>
+</div>
+<p>Les tests <code class="docutils literal notranslate"><span class="pre">D</span> <span class="pre">==</span> <span class="pre">0</span></code> et <code class="docutils literal notranslate"><span class="pre">E</span> <span class="pre">==</span> <span class="pre">0</span></code> évitent une division par zéro quand un point est sur l’axe d’un moteur.</p>
+</section>
+<section id="id3">
+<h3>Vérification par les tests<a class="headerlink" href="#id3" title="Lien vers cette rubrique"></a></h3>
+<p>Comme pour le modèle direct, les tests s’appuient sur la simulation MuJoCo :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Ce qu’il vérifie</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MatchesMujocoSimulation</span></code></p></td>
+<td><p>sur les 16 configurations du modèle direct, on lit le stylo dans la simulation et on retrouve les angles des moteurs à 0,001 rad près</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ReachesTargetsInSimulation</span></code></p></td>
+<td><p>12 cibles de la zone de dessin (<code class="docutils literal notranslate"><span class="pre">x</span></code> de 20 à 80 mm, <code class="docutils literal notranslate"><span class="pre">y</span></code> de 130 à 170 mm) : les angles calculés sont envoyés aux moteurs simulés, et le stylo arrive à moins de 0,5 mm de la cible</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">InverseOfForwardIsIdentity</span></code></p></td>
+<td><p>le modèle inverse appliqué au résultat du modèle direct redonne les angles de départ, à 1e-9 rad près</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnreachablePointReturnsNullopt</span></code></p></td>
+<td><p>un point de la zone de dessin a une solution, un point trop loin et le point <code class="docutils literal notranslate"><span class="pre">A1</span></code> n’en ont pas</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les 4 tests passent, en C++ comme en Python :</p>
+<figure class="align-center" id="id13">
+<a class="reference internal image-reference" href="../_images/tests_modele_inverse.png"><img alt="../_images/tests_modele_inverse.png" src="../_images/tests_modele_inverse.png" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 20 </span><span class="caption-text">Tests du modèle inverse dans le conteneur Docker : 4 tests en C++ (Google Test), puis 4 en Python (unittest).</span><a class="headerlink" href="#id13" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 </section>
