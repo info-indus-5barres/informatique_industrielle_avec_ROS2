@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>five_bars_drawing</name>
+  <version>0.1.0</version>
+  <description>Nœud de dessin du système 5 barres : génère une forme, calcule les angles avec le modèle géométrique inverse et les publie sur le contrôleur de position.</description>
+  <maintainer email="thomas.roux@insa-strasbourg.fr">Thomas ROUX</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>five_bars_kinematics</exec_depend>
+  <exec_depend>five_bars_description</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
