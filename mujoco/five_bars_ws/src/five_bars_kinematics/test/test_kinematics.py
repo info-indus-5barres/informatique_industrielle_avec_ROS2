@@ -138,5 +138,27 @@ class TestInverseKinematics(MujocoTestCase):
         self.assertIsNone(inverse_kinematics(0.0, 0.0, self.geometry))   # sur l'axe moteur
 
 
+class TestInverseKinematicsFlippedA4(MujocoTestCase):
+    """Coude droit retourné (flip_a4=True) : le mode utilisé sur le robot réel."""
+
+    # Points du cercle tracé sur le robot réel : centre (25 ; 150) mm, rayon 30 mm
+    TARGETS = [(0.025, 0.16), (0.025, 0.14), (0.055, 0.15), (-0.005, 0.15)]
+
+    def test_forward_of_inverse_is_identity(self):
+        for x, y in self.TARGETS:
+            with self.subTest(x=x, y=y):
+                result = inverse_kinematics(x, y, self.geometry, flip_a4=True)
+                self.assertIsNotNone(result)
+                px, py = forward_kinematics(*result, self.geometry)
+                self.assertLess(math.hypot(px - x, py - y), 1e-9)
+
+    def test_other_assembly_mode(self):
+        x, y = self.TARGETS[0]
+        q1_n, q4_n = inverse_kinematics(x, y, self.geometry)
+        q1_f, q4_f = inverse_kinematics(x, y, self.geometry, flip_a4=True)
+        self.assertAlmostEqual(wrap(q1_f - q1_n), 0.0, delta=1e-9)  # le bras gauche ne change pas
+        self.assertGreater(abs(wrap(q4_f - q4_n)), 0.1)             # le bras droit, si
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

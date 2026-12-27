@@ -81,12 +81,16 @@ def forward_kinematics(q1: float, q4: float, geometry: Geometry) -> Optional[Tup
     return x, y
 
 
-def inverse_kinematics(x: float, y: float, geometry: Geometry) -> Optional[Tuple[float, float]]:
+def inverse_kinematics(x: float, y: float, geometry: Geometry,
+                       flip_a4: bool = False) -> Optional[Tuple[float, float]]:
     """Modèle géométrique inverse.
 
     :param x: abscisse de la pointe du stylo dans R0 (m)
     :param y: ordonnée de la pointe du stylo dans R0 (m)
     :param geometry: paramètres géométriques
+    :param flip_a4: si True, A4 est à GAUCHE de A5->A3 (coude droit retourné).
+        C'est le mode utilisé sur le robot réel : avec le montage de ses moteurs,
+        c'est celui qui donne la plus grande zone de dessin.
     :return: (q1, q4) en rad, dans ]-pi, pi], ou None si le point n'est pas atteignable.
 
     Indice : le stylo étant rigidement lié à link2, la chaîne A1 -> A2 -> P est un
@@ -126,6 +130,8 @@ def inverse_kinematics(x: float, y: float, geometry: Geometry) -> Optional[Tuple
         return None
     b = (g.l4 ** 2 - g.l3 ** 2 + E ** 2) / (2 * E)
     k = math.sqrt(g.l4 ** 2 - b ** 2)
+    if flip_a4:
+        k = -k  # A4 de l'autre côté de (A5A3)
 
     #    A4 à droite de A5->A3 : e le long de A5A3, n2 = e tourné de +90°, d'où -k
     ex = (x3 - g.l0) / E

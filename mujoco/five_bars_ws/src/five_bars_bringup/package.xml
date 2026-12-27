@@ -12,6 +12,7 @@
   <exec_depend>five_bars_description</exec_depend>
   <exec_depend>five_bars_hardware</exec_depend>
   <exec_depend>five_bars_mujoco</exec_depend>
+  <exec_depend>five_bars_robot</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
   <exec_depend>forward_command_controller</exec_depend>
