@@ -562,12 +562,16 @@ A_4 = A_5 + b\,\vec{e} - k\,\vec{n}_2\end{split}\]</div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id12">
 <div class="code-block-caption"><span class="caption-number">Code source 55 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/kinematics.py</span></code> — modèle inverse en Python</span><a class="headerlink" href="#id12" title="Lien vers ce code"></a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">inverse_kinematics</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">inverse_kinematics</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span>
+                       <span class="n">flip_a4</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""Modèle géométrique inverse.</span>
 
 <span class="sd">    :param x: abscisse de la pointe du stylo dans R0 (m)</span>
 <span class="sd">    :param y: ordonnée de la pointe du stylo dans R0 (m)</span>
 <span class="sd">    :param geometry: paramètres géométriques</span>
+<span class="sd">    :param flip_a4: si True, A4 est à GAUCHE de A5-&gt;A3 (coude droit retourné).</span>
+<span class="sd">        C'est le mode utilisé sur le robot réel : avec le montage de ses moteurs,</span>
+<span class="sd">        c'est celui qui donne la plus grande zone de dessin.</span>
 <span class="sd">    :return: (q1, q4) en rad, dans ]-pi, pi], ou None si le point n'est pas atteignable.</span>
 
 <span class="sd">    Indice : le stylo étant rigidement lié à link2, la chaîne A1 -&gt; A2 -&gt; P est un</span>
@@ -607,6 +611,8 @@ A_4 = A_5 + b\,\vec{e} - k\,\vec{n}_2\end{split}\]</div>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l3</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">E</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">E</span><span class="p">)</span>
     <span class="n">k</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">l4</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">b</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">flip_a4</span><span class="p">:</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="o">-</span><span class="n">k</span>  <span class="c1"># A4 de l'autre côté de (A5A3)</span>
 
     <span class="c1">#    A4 à droite de A5-&gt;A3 : e le long de A5A3, n2 = e tourné de +90°, d'où -k</span>
     <span class="n">ex</span> <span class="o">=</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">l0</span><span class="p">)</span> <span class="o">/</span> <span class="n">E</span>
