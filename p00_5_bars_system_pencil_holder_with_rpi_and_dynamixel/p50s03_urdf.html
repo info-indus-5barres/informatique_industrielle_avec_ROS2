@@ -24,6 +24,7 @@
       <script src="../_static/copybutton.js?v=30646c52"></script>
       <script src="../_static/translations.js?v=e6b791cb"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
@@ -69,7 +70,16 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#conversion-des-modeles-3d-en-collada">Conversion des modèles 3D en collada</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#creation-du-fichier-urdf">Création du fichier URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#creation-du-fichier-urdf">Création du fichier URDF</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#structure-arborescente-et-boucle-fermee">Structure arborescente et boucle fermée</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#verification-des-maillages-check-meshes">Vérification des maillages (check_meshes)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#visualisation-dans-rviz">Visualisation dans RViz</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#lancement-complet-avec-le-simulateur-et-l-ihm-curseurs">Lancement complet avec le simulateur et l’IHM curseurs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#test-autonome-de-l-urdf-sans-simulateur-physique">Test autonome de l’URDF sans simulateur physique</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="p50s04_kinematics.html">Modèles géométriques du système 5 barres</a></li>
@@ -206,7 +216,98 @@ l’assemblage CAO</strong>. Avant de les utiliser dans un URDF ou un MJCF, il f
 </section>
 <section id="creation-du-fichier-urdf">
 <h2>Création du fichier URDF<a class="headerlink" href="#creation-du-fichier-urdf" title="Lien vers cette rubrique"></a></h2>
-<p>Dans un fichier URDF les modèles 3D sont référencés par des balises <code class="docutils literal notranslate"><span class="pre">&lt;mesh&gt;</span></code>.</p>
+<p>Dans le package <code class="docutils literal notranslate"><span class="pre">five_bars_description</span></code>, la description cinématique et visuelle du robot est définie au format Xacro dans :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mujoco/five_bars_ws/src/five_bars_description/urdf/five_bars.urdf.xacro
+</pre></div>
+</div>
+<p>Contrairement à l’approche classique utilisant des fichiers Collada (<code class="docutils literal notranslate"><span class="pre">.dae</span></code>), ce modèle charge directement les <strong>maillages STL binaires</strong> générés par <code class="docutils literal notranslate"><span class="pre">tools/convert_cad.py</span></code> (exprimés en <strong>mètres</strong> et recalés dans le repère local de chaque corps) via des balises <code class="docutils literal notranslate"><span class="pre">&lt;mesh&gt;</span></code> :</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;mesh</span><span class="w"> </span><span class="na">filename=</span><span class="s">"package://five_bars_description/meshes/${name}.stl"</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>Les paramètres géométriques (entraxe <code class="docutils literal notranslate"><span class="pre">l0</span></code>, longueurs des bras <code class="docutils literal notranslate"><span class="pre">l1</span></code> à <code class="docutils literal notranslate"><span class="pre">l4</span></code>, décalage du stylo) ainsi que les bornes articulaires sont centralisés dans <code class="docutils literal notranslate"><span class="pre">config/geometry.yaml</span></code> et chargés dynamiquement par Xacro.</p>
+<section id="structure-arborescente-et-boucle-fermee">
+<h3>Structure arborescente et boucle fermée<a class="headerlink" href="#structure-arborescente-et-boucle-fermee" title="Lien vers cette rubrique"></a></h3>
+<p>Le format URDF ne permet de décrire qu’une <strong>arborescence cinématique</strong> (chaque lien ne possède qu’un seul parent). La boucle mécanique fermée du pantographe au niveau du pivot distal <strong>A3</strong> est donc volontairement ouverte dans l’URDF :</p>
+<ul class="simple">
+<li><p><strong>Branche gauche (verte)</strong> : <code class="docutils literal notranslate"><span class="pre">base</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> (actif, pivot A1) <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">link1</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">joint_A2</span></code> (passif, pivot A2) <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">link2</span></code>, qui porte l’effecteur fixe <code class="docutils literal notranslate"><span class="pre">pen_tip</span></code> (cylindre rouge) et le repère témoin <code class="docutils literal notranslate"><span class="pre">A3_link2</span></code>.</p></li>
+<li><p><strong>Branche droite (bleue)</strong> : <code class="docutils literal notranslate"><span class="pre">base</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code> (actif, pivot A5) <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">link4</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">joint_A4</span></code> (passif, pivot A4) <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">link3</span></code>, qui porte le repère témoin <code class="docutils literal notranslate"><span class="pre">A3_link3</span></code>.</p></li>
+</ul>
+<p>Pour refermer la chaîne lors de la visualisation dans RViz, le nœud <code class="docutils literal notranslate"><span class="pre">five_bars_mujoco/state_updater</span></code> calcule en temps réel les angles des articulations passives (<code class="docutils literal notranslate"><span class="pre">joint_A2</span></code> et <code class="docutils literal notranslate"><span class="pre">joint_A4</span></code>) à partir des positions motrices <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code> de sorte que les deux repères <code class="docutils literal notranslate"><span class="pre">A3_link2</span></code> et <code class="docutils literal notranslate"><span class="pre">A3_link3</span></code> restent confondus.</p>
+<p>Le fichier <code class="docutils literal notranslate"><span class="pre">urdf/five_bars.ros2_control.xacro</span></code> complète l’URDF lorsque l’argument <code class="docutils literal notranslate"><span class="pre">ros2_control:=true</span></code> est actif, en déclarant les interfaces de commande et d’état des deux actionneurs <code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> et <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code>.</p>
+</section>
+</section>
+<section id="verification-des-maillages-check-meshes">
+<h2>Vérification des maillages (check_meshes)<a class="headerlink" href="#verification-des-maillages-check-meshes" title="Lien vers cette rubrique"></a></h2>
+<p>Avant d’utiliser les fichiers <code class="docutils literal notranslate"><span class="pre">.stl</span></code> dans RViz ou dans le simulateur MuJoCo, le script <code class="docutils literal notranslate"><span class="pre">tools/check_meshes.py</span></code> vérifie quatre critères sur chaque pièce :</p>
+<ol class="arabic simple">
+<li><p><strong>FORMAT</strong> : fichier STL binaire valide dont la taille correspond exactement à l’en-tête.</p></li>
+<li><p><strong>FACES</strong> : nombre de triangles inférieur ou égal à 200 000 (limite du décodeur STL de MuJoCo).</p></li>
+<li><p><strong>UNITÉS</strong> : dimensions cohérentes en <strong>mètres</strong> (et non en millimètres).</p></li>
+<li><p><strong>REPÈRE</strong> : boîte englobante alignée à moins de 5 mm près sur le repère local attendu du corps.</p></li>
+</ol>
+<p>Exécution depuis <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src/five_bars_description</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>tools/check_meshes.py
+</pre></div>
+</div>
+<p>Sortie obtenue sur les sept maillages du dépôt :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[ ok ] base.stl
+        95706 faces, 4.79 Mo
+        boîte (m) min=[-0.1200, -0.1000, -0.0110] max=[0.2800, 0.2400, 0.1210]
+        REPERE : conforme (écart max 0.0 mm)
+[ ok ] link1.stl
+        104748 faces, 5.24 Mo
+        boîte (m) min=[-0.0110, -0.0150, 0.0490] max=[0.0950, 0.0150, 0.1129]
+        REPERE : conforme (écart max 0.1 mm)
+[ ok ] link2.stl
+        108136 faces, 5.41 Mo
+        boîte (m) min=[-0.0150, -0.0150, 0.0770] max=[0.1720, 0.0320, 0.1081]
+        REPERE : conforme (écart max 0.1 mm)
+[ ok ] link3.stl
+        164782 faces, 8.24 Mo
+        boîte (m) min=[-0.0150, -0.0150, 0.0568] max=[0.1620, 0.0150, 0.1129]
+        REPERE : conforme (écart max 0.2 mm)
+[ ok ] link4.stl
+        79750 faces, 3.99 Mo
+        boîte (m) min=[-0.0110, -0.0150, 0.0490] max=[0.0940, 0.0150, 0.1081]
+        REPERE : conforme (écart max 0.1 mm)
+[ ok ] stopper_01.stl
+        298 faces, 0.01 Mo
+        boîte (m) min=[0.1810, -0.0020, 0.0480] max=[0.1850, 0.0020, 0.0830]
+        REPERE : conforme (écart max 0.0 mm)
+[ ok ] stopper_02.stl
+        298 faces, 0.01 Mo
+        boîte (m) min=[0.1135, 0.0370, 0.0480] max=[0.1175, 0.0410, 0.0830]
+        REPERE : conforme (écart max 0.5 mm)
+</pre></div>
+</div>
+</section>
+<section id="visualisation-dans-rviz">
+<h2>Visualisation dans RViz<a class="headerlink" href="#visualisation-dans-rviz" title="Lien vers cette rubrique"></a></h2>
+<section id="lancement-complet-avec-le-simulateur-et-l-ihm-curseurs">
+<h3>Lancement complet avec le simulateur et l’IHM curseurs<a class="headerlink" href="#lancement-complet-avec-le-simulateur-et-l-ihm-curseurs" title="Lien vers cette rubrique"></a></h3>
+<p>Dans un environnement ROS 2 disposant de MuJoCo (par exemple le conteneur Docker du projet), la commande suivante lance simultanément le simulateur <code class="docutils literal notranslate"><span class="pre">sim_node</span></code>, l’IHM curseurs <code class="docutils literal notranslate"><span class="pre">slider_gui</span></code>, le résolveur de boucle fermée <code class="docutils literal notranslate"><span class="pre">state_updater</span></code>, <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> et <strong>RViz</strong> préconfiguré avec <code class="docutils literal notranslate"><span class="pre">five_bars_bringup/rviz/five_bars.rviz</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_bringup<span class="w"> </span>sim_gui.launch.py<span class="w"> </span>rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+</section>
+<section id="test-autonome-de-l-urdf-sans-simulateur-physique">
+<h3>Test autonome de l’URDF sans simulateur physique<a class="headerlink" href="#test-autonome-de-l-urdf-sans-simulateur-physique" title="Lien vers cette rubrique"></a></h3>
+<p>Il est également possible de générer le fichier URDF à partir du Xacro et de l’inspecter isolément dans RViz avec <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>xacro<span class="w"> </span>src/five_bars_description/urdf/five_bars.urdf.xacro<span class="w"> </span>ros2_control:<span class="o">=</span><span class="nb">false</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/five_bars.urdf
+ros2<span class="w"> </span>run<span class="w"> </span>robot_state_publisher<span class="w"> </span>robot_state_publisher<span class="w"> </span>/tmp/five_bars.urdf<span class="w"> </span><span class="p">&amp;</span>
+ros2<span class="w"> </span>run<span class="w"> </span>joint_state_publisher_gui<span class="w"> </span>joint_state_publisher_gui<span class="w"> </span><span class="p">&amp;</span>
+ros2<span class="w"> </span>run<span class="w"> </span>rviz2<span class="w"> </span>rviz2<span class="w"> </span>-d<span class="w"> </span>src/five_bars_bringup/rviz/five_bars.rviz
+</pre></div>
+</div>
+<p>Lorsque toutes les articulations sont à zéro, les deux chaînes cinématiques apparaissent parallèles (arbre URDF ouvert). En ajustant les quatre curseurs (<code class="docutils literal notranslate"><span class="pre">joint_q1</span></code>, <code class="docutils literal notranslate"><span class="pre">joint_A2</span></code>, <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code>, <code class="docutils literal notranslate"><span class="pre">joint_A4</span></code>) ou via <code class="docutils literal notranslate"><span class="pre">state_updater</span></code>, les deux branches se rejoignent au niveau du support du crayon (<code class="docutils literal notranslate"><span class="pre">pen_tip</span></code>) et les repères <code class="docutils literal notranslate"><span class="pre">A3_link2</span></code> et <code class="docutils literal notranslate"><span class="pre">A3_link3</span></code> coïncident :</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/urdf_rviz_closed_chain.png"><img alt="../_images/urdf_rviz_closed_chain.png" src="../_images/urdf_rviz_closed_chain.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Visualisation du modèle URDF du système 5 barres dans RViz avec fermeture de la chaîne cinématique en A3.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+</section>
 </section>
 </section>
 
