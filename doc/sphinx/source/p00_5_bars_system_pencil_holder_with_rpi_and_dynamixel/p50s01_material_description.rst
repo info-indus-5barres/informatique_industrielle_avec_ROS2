@@ -56,14 +56,16 @@ Le trajet d'une consigne est le suivant :
      - tient le stylo à l'extrémité du mécanisme (effecteur)
      - vis de pression, sans moteur ni capteur
 
-.. TODO (à confirmer sur le robot) : relever l'alimentation réelle des moteurs (tension et courant indiqués sur le bloc d'alimentation, ou tension lue avec Dynamixel Wizard) et corriger le tableau et le schéma si besoin.
+Relevé sur le robot le 18/12 : les moteurs lisent une tension de 12,1 V.
+
+.. TODO : relever le courant du bloc d'alimentation des moteurs.
 
 *************************************
 Raspberry Pi 5
 *************************************
 
 La Raspberry Pi 5 est l'ordinateur embarqué du robot.
-Elle fait tourner Ubuntu 24.04 et ROS 2 Jazzy, comme le conteneur Docker utilisé en simulation.
+Sur le robot, c'est une Raspberry Pi 5 Model B avec 8 Go de mémoire, sous Ubuntu 24.04.3 et ROS 2 Jazzy, comme le conteneur Docker utilisé en simulation.
 
 .. list-table::
    :header-rows: 1
@@ -89,7 +91,7 @@ C'est important ici, car le U2D2 est relié à l'un de ces ports.
 
 Documentation : `page produit Raspberry Pi 5 <https://www.raspberrypi.com/products/raspberry-pi-5/>`_ et `fiche technique (product brief) <https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf>`_.
 
-.. TODO (à confirmer sur le robot) : modèle exact de la Raspberry Pi (quantité de mémoire), alimentation utilisée, et versions réelles d'Ubuntu et de ROS 2 installées.
+.. TODO : relever l'alimentation utilisée pour la Raspberry Pi.
 
 *************************************
 Servomoteurs Dynamixel AX-12A
@@ -132,11 +134,10 @@ Ce que ça implique pour le projet
 =================================
 
 - **Résolution** : au bout d'un bras de 80 mm (``l1`` et ``l4`` dans ``geometry.yaml``), un pas de 0,29° (environ 0,005 rad) correspond à un déplacement d'environ 0,4 mm. L'effet exact sur le stylo dépend de la position des bras (modèle direct).
-- **Plage** : le moteur couvre 300°, mais les bras ne peuvent pas tout parcourir. Les débattements utiles (``q1`` entre 30° et 170°, ``q4`` entre 10° et 150°) sont donnés dans la page :doc:`p50s02_mechanical_description`.
+- **Plage** : le moteur couvre 300°, mais les bras ne peuvent pas tout parcourir. Les débattements ``q1`` de 30° à 170° et ``q4`` de 10° à 150° sont les limites de la simulation (voir :doc:`p50s02_mechanical_description`). Sur le vrai robot, la position 0 des deux moteurs correspond au bras vertical (90°), et la valeur augmente quand le bras tourne vers la gauche. La zone morte de l'AX-12A se trouve juste à droite de la verticale. Mesuré à la main, ``q4`` va d'environ 90° à 280° et ``q1`` fait presque tout le tour.
 - **Vitesse** : la simulation limite la vitesse des servos à 6,0 rad/s (paramètre ``max_speed`` du simulateur, repris comme limite de vitesse des joints dans l'URDF), juste en dessous de la vitesse à vide de l'AX-12A, soit environ 6,2 rad/s.
-- **Identifiants** : les deux moteurs sont sur le même bus, ils doivent donc avoir des identifiants différents. Sortis d'usine, ils ont tous l'identifiant 1. Pour les modifier, on branche les moteurs un par un, sinon les deux répondent à la même requête.
+- **Identifiants** : les deux moteurs sont sur le même bus, ils doivent donc avoir des identifiants différents. Sortis d'usine, ils ont tous l'identifiant 1. Pour les modifier, on branche les moteurs un par un, sinon les deux répondent à la même requête. Sur le robot, le moteur gauche (``q1``) a l'identifiant 1 et le moteur droit (``q4``) l'identifiant 2. Le débit est de 115 200 bit/s, au lieu du 1 Mbit/s par défaut.
 
-.. TODO (à confirmer sur le robot) : relever les identifiants et le débit configurés sur les deux moteurs (avec Dynamixel Wizard par exemple) et les ajouter ici.
 
 *************************************
 Effecteur : le support stylo
@@ -156,7 +157,7 @@ Le U2D2
 =======
 
 Le U2D2 est un petit convertisseur USB de ROBOTIS.
-Branché en USB sur la Raspberry Pi, il apparaît sous Linux comme un port série (en général ``/dev/ttyUSB0``).
+Branché en USB sur la Raspberry Pi, il apparaît sous Linux comme un port série : ``/dev/ttyUSB0`` sur le robot.
 Côté moteurs, il sort un bus TTL à 3 broches (masse, alimentation, données), celui des AX-12A.
 
 Le U2D2 **n'alimente pas** les moteurs : il ne fait passer que les données.
@@ -206,5 +207,5 @@ Quelques comportements utiles à connaître :
 - par défaut, la commande n'est republiée que si elle change (paramètre ``publish_only_on_change``) ;
 - si aucun état n'arrive au bout de 10 s (paramètre ``state_timeout``), le plugin affiche un avertissement qui demande si le nœud ``five_bars_mujoco/sim_node`` est lancé.
 
-D'après le README du workspace ``five_bars_ws``, pour passer de la simulation au robot il suffit de remplacer la balise ``<hardware>`` de l'URDF par un pilote Dynamixel.
+Sur le vrai robot, la balise ``<hardware>`` n'est pas remplacée : on garde le plugin ``MujocoTopicSystem``. C'est le nœud ``ax12_node`` qui remplace le simulateur (``sim_node``) pour parler aux moteurs.
 La section suivante décrit la mise en œuvre sur la maquette.
