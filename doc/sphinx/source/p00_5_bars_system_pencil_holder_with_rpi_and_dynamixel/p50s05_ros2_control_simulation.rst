@@ -107,7 +107,7 @@ conditionnellement dans ``five_bars.urdf.xacro`` via l'argument
    * - Liaison
      - Interface de commande
      - Interfaces d'état
-     - Bornes de la commande
+     - Bornes déclarées
    * - ``joint_q1`` (A1)
      - ``position``
      - ``position``, ``velocity``, ``effort``
@@ -119,6 +119,8 @@ conditionnellement dans ``five_bars.urdf.xacro`` via l'argument
  
 Les bornes sont celles de la section ``limits`` du fichier ``geometry.yaml``
 (angles absolus, en radians), pour des servomoteurs Dynamixel AX-12A.
+
+Ces bornes sont déclarées dans l'URDF mais ne sont pas appliquées : au lancement, ``ros2_control`` affiche le message ``Command limits from URDF will be ignored``. Le vrai robot dépasse d'ailleurs ces valeurs quand il dessine.
  
 ====================================
 Contrôleurs configurés
@@ -234,28 +236,55 @@ débattements des deux moteurs. D'après le fichier de lancement,
 ``joint_state_broadcaster`` et ``forward_position_controller`` doivent
 apparaître ``active``, et ``joint_trajectory_controller`` ``inactive``.
  
-.. TODO (à compléter) : coller ici les vraies sorties de ``ros2 control list_controllers`` et ``list_hardware_interfaces`` après un lancement en simulation, et une capture de RViz après l'envoi d'une consigne.
+Sorties observées en simulation (dans Docker) :
+
+.. code-block:: text
+
+   $ ros2 control list_controllers
+   joint_trajectory_controller joint_trajectory_controller/JointTrajectoryController  inactive
+   forward_position_controller forward_command_controller/ForwardCommandController    active
+   joint_state_broadcaster     joint_state_broadcaster/JointStateBroadcaster          active
+
+.. code-block:: text
+
+   $ ros2 control list_hardware_interfaces
+   command interfaces
+           joint_q1/position [available] [claimed]
+           joint_q4/position [available] [claimed]
+   state interfaces
+           joint_q1/effort
+           joint_q1/position
+           joint_q1/velocity
+           joint_q4/effort
+           joint_q4/position
+           joint_q4/velocity
+
+.. figure:: resources/img/ros2_control_rviz.png
+   :align: center
+   :width: 80%
+
+   RViz pendant la simulation, après l'envoi de la consigne ``[2.2, 1.0]``.
  
 ====================================
 Transition vers le robot réel
 ====================================
- 
-D'après le README du workspace, l'architecture des contrôleurs
-(``controllers.yaml``), les noms des joints (``joint_q1``, ``joint_q4``) et les
-topics de commande sont prévus pour rester identiques sur la maquette physique.
-Seule la couche matérielle change :
- 
-* **Ce qui change** : dans la balise ``<hardware>`` du fichier URDF/Xacro, le
-  plugin de simulation ``five_bars_hardware/MujocoTopicSystem`` est remplacé par
-  un pilote Dynamixel communiquant avec les servomoteurs AX-12A via
-  l'interface USB U2D2 (voir :doc:`p50s01_material_description`).
-* **Ce qui est prévu identique** : ``controller_manager``,
-  ``joint_state_broadcaster``, ``forward_position_controller``,
-  ``joint_trajectory_controller``, ainsi que ``state_updater`` et
-  ``robot_state_publisher`` pour la reconstruction cinématique et la
-  visualisation RViz.
-* **Ce qui disparaît** : ``sim_node`` et l'interface à curseurs, remplacés par
-  les servomoteurs.
- 
-.. TODO (à compléter avec les coéquipiers) : indiquer le pilote Dynamixel réellement utilisé sur la maquette et ses paramètres une fois le passage au réel fait.
- 
+
+Sur le vrai robot, le plugin ``five_bars_hardware/MujocoTopicSystem`` et les
+contrôleurs ne changent pas. Le nœud ``ax12_node`` (paquet ``five_bars_robot``)
+remplace le simulateur ``sim_node`` : il parle aux servomoteurs AX-12A et utilise
+les mêmes topics.
+
+* **Ce qui change** : ``ax12_node`` prend la place de ``sim_node``. Il reçoit les
+  consignes sur ``/five_bars/joint_commands`` et publie l'état des deux moteurs
+  sur ``/five_bars/sim/actuated_joint_states``.
+* **Ce qui reste identique** : le plugin ``MujocoTopicSystem``, le
+  ``controller_manager`` et les contrôleurs.
+
+On lance le robot réel avec ``ros2_control_real.launch.py`` (paquet
+``five_bars_bringup``) :
+
+.. code-block:: bash
+
+   ros2 launch five_bars_bringup ros2_control_real.launch.py
+
+Le matériel du robot est décrit dans la page :doc:`p50s01_material_description`.
