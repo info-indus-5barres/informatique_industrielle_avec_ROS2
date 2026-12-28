@@ -120,7 +120,7 @@ Contrairement à l'approche classique utilisant des fichiers Collada (``.dae``),
 Les paramètres géométriques (entraxe ``l0``, longueurs des bras ``l1`` à ``l4``, décalage du stylo) ainsi que les bornes articulaires sont centralisés dans ``config/geometry.yaml`` et chargés dynamiquement par Xacro.
 
 Structure arborescente et boucle fermée
-======================================
+=======================================
 
 Le format URDF ne permet de décrire qu'une **arborescence cinématique** (chaque lien ne possède qu'un seul parent). La boucle mécanique fermée du pantographe au niveau du pivot distal **A3** est donc volontairement ouverte dans l'URDF :
 
@@ -186,7 +186,7 @@ Visualisation dans RViz
 ==============================
 
 Lancement complet avec le simulateur et l'IHM curseurs
-=====================================================
+======================================================
 
 Dans un environnement ROS 2 disposant de MuJoCo (par exemple le conteneur Docker du projet), la commande suivante lance simultanément le simulateur ``sim_node``, l'IHM curseurs ``slider_gui``, le résolveur de boucle fermée ``state_updater``, ``robot_state_publisher`` et **RViz** préconfiguré avec ``five_bars_bringup/rviz/five_bars.rviz`` :
 
