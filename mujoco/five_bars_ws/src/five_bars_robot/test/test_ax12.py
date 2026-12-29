@@ -1,4 +1,4 @@
-"""Conversions angles <-> positions AX-12A, vérifiées avec les valeurs relevées sur le robot."""
+"""Conversions angles <-> positions AX-12A."""
 import math
 
 import pytest
@@ -8,7 +8,7 @@ from five_bars_robot.ax12 import brut_vers_q, q_vers_brut
 
 @pytest.mark.parametrize("q_deg, brut", [
     (90.0, 0),        # bras vertical
-    (142.8, 180),     # stylo en (25 ; 160) mm, mesuré sur le robot
+    (142.8, 180),     # stylo en (25 ; 160) mm, atteint sur le robot le 18/12
     (173.6, 285),
     (-170.5, 339),    # q4 au-delà de 180° : ramené dans ]-180°, 180°]
     (153.8, 218),

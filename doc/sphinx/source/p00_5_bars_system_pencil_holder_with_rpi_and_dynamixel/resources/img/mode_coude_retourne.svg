@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="600" viewBox="0 0 680 600" font-family="sans-serif">
+  <rect width="680" height="600" fill="#ffffff"/>
+  <path d="M476 460 L545.3 420 A80 80 0 0 0 476 380 Z" fill="#D85A30" fill-opacity="0.18" stroke="#D85A30" stroke-width="1"/>
+  <line x1="200" y1="460" x2="476" y2="460" stroke="#5F5E5A" stroke-width="3" stroke-linecap="round"/>
+  <line x1="476" y1="460" x2="562.4" y2="327.7" stroke="#8A8984" stroke-width="3" stroke-dasharray="7 5"/>
+  <line x1="562.4" y1="327.7" x2="301.3" y2="192.7" stroke="#8A8984" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="200" y1="460" x2="56.4" y2="389.3" stroke="#7F77DD" stroke-width="4" stroke-linecap="round"/>
+  <line x1="476" y1="460" x2="320.1" y2="486.1" stroke="#7F77DD" stroke-width="4" stroke-linecap="round"/>
+  <line x1="56.4" y1="389.3" x2="301.3" y2="192.7" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/>
+  <line x1="320.1" y1="486.1" x2="301.3" y2="192.7" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/>
+  <line x1="301.3" y1="192.7" x2="250" y2="180" stroke="#1D9E75" stroke-width="2"/>
+  <circle cx="200" cy="460" r="5" fill="#2C2C2A"/>
+  <circle cx="476" cy="460" r="5" fill="#2C2C2A"/>
+  <circle cx="56.4" cy="389.3" r="4" fill="#534AB7"/>
+  <circle cx="320.1" cy="486.1" r="4" fill="#534AB7"/>
+  <circle cx="562.4" cy="327.7" r="4" fill="#8A8984"/>
+  <circle cx="301.3" cy="192.7" r="4" fill="#0F6E56"/>
+  <circle cx="250" cy="180" r="6" fill="#D85A30"/>
+  <g fill="#2C2C2A" font-size="14" font-weight="500">
+    <text x="200" y="488" text-anchor="middle">A1</text>
+    <text x="484" y="484">A5</text>
+    <text x="50" y="378" text-anchor="end">A2</text>
+    <text x="320" y="510" text-anchor="middle">A4 (retourné)</text>
+    <text x="574" y="324">A4 (normal)</text>
+    <text x="312" y="184">A3</text>
+    <text x="240" y="172" text-anchor="end">P (stylo)</text>
+  </g>
+  <g fill="#444441" font-size="12">
+    <text x="556" y="408">zone morte</text>
+    <text x="556" y="424">du moteur droit</text>
+    <text x="72" y="574">bras motorisés</text>
+    <text x="222" y="574">avant-bras</text>
+    <text x="362" y="574">bras droit en mode normal</text>
+  </g>
+  <line x1="40" y1="570" x2="64" y2="570" stroke="#7F77DD" stroke-width="4" stroke-linecap="round"/>
+  <line x1="190" y1="570" x2="214" y2="570" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="570" x2="354" y2="570" stroke="#8A8984" stroke-width="3" stroke-dasharray="7 5"/>
+</svg>

@@ -140,13 +140,19 @@ C'est cette position que vérifie le test ``test_home_pen_position_matches_cad``
 Débattements
 ============
 
-Les angles des moteurs sont limités :
+En simulation, les angles des moteurs sont limités :
 
 - ``q1`` entre 30° et 170° ;
 - ``q4`` entre 10° et 150°.
 
-Ces limites sont dans ``geometry.yaml`` (section ``limits``), pour des servomoteurs Dynamixel AX-12A.
-Nous devrons les vérifier sur le robot réel.
+Ces limites sont dans ``geometry.yaml`` (section ``limits``).
 
-.. cinématique du système 5 barres : modèles direct et inverse, à ajouter avec les Issues 4 et 5
-.. dynamique du système 5 barres
+Sur le vrai robot, la plage est différente.
+Un AX-12A tourne sur 300°, et les 60° restants sont une zone morte.
+Avec notre montage, elle est juste à droite de la verticale pour les deux moteurs.
+Nous avons mesuré, en tournant les bras à la main :
+
+- ``q1`` : toute la plage du moteur, soit 300° à partir de la verticale en tournant vers la gauche ;
+- ``q4`` : de 90° à 280° environ, puis le bras est bloqué mécaniquement.
+
+C'est pour cette raison que le vrai robot dessine avec le coude droit retourné, voir :ref:`flipped_elbow`.
