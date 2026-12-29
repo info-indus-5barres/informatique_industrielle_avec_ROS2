@@ -24,7 +24,7 @@ jobs:
       - name: Install dependencies
         run: |
             sudo apt-get update -qq
-            sudo apt-get install -y -qq python3-sphinx
+            sudo apt-get install -y -qq python3-sphinx graphviz
             cd ./doc/sphinx/
             python3 -m venv .venv
             source .venv/bin/activate

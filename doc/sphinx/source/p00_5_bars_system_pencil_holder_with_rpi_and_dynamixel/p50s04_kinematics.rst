@@ -352,6 +352,39 @@ En partant de la position du stylo trouvée par le modèle direct, on doit retro
 
 On retrouve bien les mêmes points ``A2``, ``A3`` et ``A4`` que dans le modèle direct.
 
+.. _flipped_elbow:
+
+Coude droit retourné, pour le vrai robot
+========================================
+
+À l'étape 4, les deux cercles se coupent en deux points : ``A4`` peut être à droite ou à gauche du vecteur ``A5→A3``.
+En simulation, nous prenons le point de droite.
+Sur le vrai robot, nous prenons celui de gauche, et le coude droit est alors retourné.
+
+La raison est la zone morte des AX-12A : ces moteurs ne tournent que sur 300°, et sur notre robot les 60° inaccessibles sont juste à droite de la verticale.
+En mode normal, le bras droit travaille justement dans cette zone.
+
+.. figure:: resources/img/mode_coude_retourne.svg
+   :align: center
+   :width: 70%
+
+   Les deux modes pour le même point ``P = (25 ; 140)`` mm, à l'échelle : ``q4`` vaut 56,8° en mode normal, dans la zone morte, et 189,5° avec le coude retourné.
+
+Dans le calcul, il suffit de changer le signe devant ``k`` :
+
+.. math::
+
+   A_4 = A_5 + b\,\vec{e} + k\,\vec{n}_2
+
+``A2`` et ``A3`` ne changent pas, donc ``q1`` est le même dans les deux modes.
+
+Nous avons calculé les points atteignables dans les deux modes avec la plage réelle des moteurs.
+Devant le robot, du côté de la feuille (``y`` positif), le coude retourné donne une zone de dessin plus de trois fois plus grande : on peut y tracer un cercle d'environ 65 mm de rayon, contre moins de 25 mm en mode normal.
+Ce calcul ne regarde que les angles, pas les collisions possibles entre les pièces.
+
+Ce mode s'active avec l'option ``flip_a4`` de la version Python.
+Par défaut, la fonction garde le mode normal.
+
 Implémentation
 ==============
 
