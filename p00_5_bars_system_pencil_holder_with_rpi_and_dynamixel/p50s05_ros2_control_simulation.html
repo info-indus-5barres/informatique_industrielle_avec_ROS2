@@ -1,0 +1,438 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaîne ros2_control en simulation (MuJoCo) &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Ubuntu &amp; RPi &amp; ROS2" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html" />
+    <link rel="prev" title="Modèles géométriques du système 5 barres" href="p50s04_kinematics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s02_mechanical_description.html">Description mécanique de la plateforme système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s04_kinematics.html">Modèles géométriques du système 5 barres</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Chaîne <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> en simulation (MuJoCo)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vue-d-ensemble-de-l-architecture">Vue d’ensemble de l’architecture</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#le-noeud-state-updater">Le nœud <code class="docutils literal notranslate"><span class="pre">state_updater</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#interface-materielle-urdf-xacro">Interface matérielle (URDF / Xacro)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#controleurs-configures">Contrôleurs configurés</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#topics-et-format-des-consignes">Topics et format des consignes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lancement-et-tests-en-simulation">Lancement et tests en simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#transition-vers-le-robot-reel">Transition vers le robot réel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p50s00_index.html#description-du-projet">Description du projet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+      <li class="breadcrumb-item active">Chaîne <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> en simulation (MuJoCo)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s05_ros2_control_simulation.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="chaine-ros2-control-en-simulation-mujoco">
+<h1>Chaîne <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> en simulation (MuJoCo)<a class="headerlink" href="#chaine-ros2-control-en-simulation-mujoco" title="Lien vers cette rubrique"></a></h1>
+<p id="index-0">Cette page documente l’architecture de commande <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> mise en place
+dans l’espace de travail <code class="docutils literal notranslate"><span class="pre">five_bars_ws</span></code> et lancée par
+<code class="docutils literal notranslate"><span class="pre">five_bars_bringup/launch/ros2_control_sim.launch.py</span></code>. Elle est conçue comme la
+base commune entre la simulation MuJoCo et le pilotage du robot réel.</p>
+<p>Les notations (<code class="docutils literal notranslate"><span class="pre">q1</span></code>, <code class="docutils literal notranslate"><span class="pre">q4</span></code>, pivots <code class="docutils literal notranslate"><span class="pre">A1</span></code> à <code class="docutils literal notranslate"><span class="pre">A5</span></code>) sont définies dans la page
+<a class="reference internal" href="p50s02_mechanical_description.html"><span class="doc">Description mécanique de la plateforme système 5 barres</span></a>, le fichier xacro dans la page
+<a class="reference internal" href="p50s03_urdf.html"><span class="doc">Génération de la description URDF du système 5 barres</span></a> et le matériel réel dans la page
+<a class="reference internal" href="p50s01_material_description.html"><span class="doc">Description du matériel de la plateforme système 5 barres</span></a>.</p>
+<section id="vue-d-ensemble-de-l-architecture">
+<h2>Vue d’ensemble de l’architecture<a class="headerlink" href="#vue-d-ensemble-de-l-architecture" title="Lien vers cette rubrique"></a></h2>
+<p>Le système sépare la logique de commande ROS 2 (<code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>, qui
+exécute sa boucle à <strong>100 Hz</strong>) du moteur physique MuJoCo (<code class="docutils literal notranslate"><span class="pre">sim_node</span></code>).
+L’interface matérielle <code class="docutils literal notranslate"><span class="pre">five_bars_hardware/MujocoTopicSystem</span></code> joue le rôle de
+passerelle entre les interfaces de <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> et les topics ROS 2 du
+simulateur :</p>
+<figure class="align-center" id="id1">
+digraph ros2_control_chain {
+    rankdir=TB;
+    node [shape=box, style=&quot;rounded,filled&quot;, fontname=&quot;Helvetica&quot;, fontsize=10];
+    edge [fontname=&quot;Helvetica&quot;, fontsize=9];
+
+    user [label=&quot;Utilisateur / Nœud de trajectoire&quot;, fillcolor=&quot;#e8f4f8&quot;];
+    fpc [label=&quot;forward_position_controller&quot;, fillcolor=&quot;#d4edda&quot;];
+    hw_w [label=&quot;MujocoTopicSystem::write()&quot;, fillcolor=&quot;#fff3cd&quot;];
+    sim [label=&quot;sim_node (MuJoCo)&quot;, fillcolor=&quot;#f8d7da&quot;];
+    gui [label=&quot;slider_gui\n(gui:=true)&quot;, fillcolor=&quot;#e2e3e5&quot;, style=&quot;rounded,dashed,filled&quot;];
+    hw_r [label=&quot;MujocoTopicSystem::read()&quot;, fillcolor=&quot;#fff3cd&quot;];
+    jsb [label=&quot;joint_state_broadcaster\n(use_local_topics: true)&quot;, fillcolor=&quot;#d4edda&quot;];
+    upd [label=&quot;state_updater\n(fermeture de chaîne en A3)&quot;, fillcolor=&quot;#cce5ff&quot;];
+    rsp [label=&quot;robot_state_publisher → /tf → RViz&quot;, fillcolor=&quot;#e8f4f8&quot;];
+
+    user -&gt; fpc [label=&quot; /forward_position_controller/commands\n [Float64MultiArray]&quot;];
+    fpc -&gt; hw_w [label=&quot; position (joint_q1, joint_q4)&quot;];
+    hw_w -&gt; sim [label=&quot; /five_bars/joint_commands\n [Float64MultiArray]&quot;];
+    gui -&gt; sim [label=&quot; /five_bars/joint_commands&quot;, style=dashed];
+    sim -&gt; hw_r [label=&quot; /five_bars/sim/actuated_joint_states\n [JointState]&quot;];
+    hw_r -&gt; jsb [label=&quot; position, velocity, effort&quot;];
+    jsb -&gt; upd [label=&quot; /joint_state_broadcaster/joint_states\n (2 joints)&quot;];
+    upd -&gt; rsp [label=&quot; /joint_states (4 liaisons)&quot;];
+}<figcaption>
+<p><span class="caption-number">Fig. 22 </span><span class="caption-text">Flux des consignes et des états dans la chaîne <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code></span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<section id="le-noeud-state-updater">
+<h3>Le nœud <code class="docutils literal notranslate"><span class="pre">state_updater</span></code><a class="headerlink" href="#le-noeud-state-updater" title="Lien vers cette rubrique"></a></h3>
+<p>Seuls les deux pivots motorisés (<strong>A1</strong> pour <code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> et <strong>A5</strong> pour
+<code class="docutils literal notranslate"><span class="pre">joint_q4</span></code>) sont gérés par <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> et mesurés. Les pivots passifs
+(<strong>A2</strong> et <strong>A4</strong>) ne le sont pas, alors que <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> a besoin
+de toutes les liaisons de l’URDF pour publier les repères TF (et donc afficher
+<code class="docutils literal notranslate"><span class="pre">link2</span></code>, <code class="docutils literal notranslate"><span class="pre">link3</span></code> et le stylo dans RViz).</p>
+<p>Le nœud <code class="docutils literal notranslate"><span class="pre">state_updater</span></code> complète donc l’état :</p>
+<ol class="arabic simple">
+<li><p>il reçoit <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code> (<code class="docutils literal notranslate"><span class="pre">JointState</span></code>) sur son topic d’entrée, par défaut
+la sortie du <code class="docutils literal notranslate"><span class="pre">joint_state_broadcaster</span></code> ;</p></li>
+<li><p>il impose ces deux angles dans sa propre instance du modèle MuJoCo et résout
+la fermeture de la chaîne en <strong>A3</strong> (méthode de Newton sur les angles
+passifs), en partant de la solution précédente pour rester sur la même
+branche d’assemblage ;</p></li>
+<li><p>il calcule les vitesses des pivots passifs ;</p></li>
+<li><p>il publie l’état complet sur <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> ainsi que la position du stylo.</p></li>
+</ol>
+<p>Ses paramètres sont <code class="docutils literal notranslate"><span class="pre">model_path</span></code>, <code class="docutils literal notranslate"><span class="pre">input_topic</span></code>, <code class="docutils literal notranslate"><span class="pre">output_topic</span></code> et
+<code class="docutils literal notranslate"><span class="pre">pen_topic</span></code>. D’après son en-tête, il fonctionne aussi bien avec la simulation
+qu’avec le vrai robot.</p>
+</section>
+</section>
+<section id="interface-materielle-urdf-xacro">
+<h2>Interface matérielle (URDF / Xacro)<a class="headerlink" href="#interface-materielle-urdf-xacro" title="Lien vers cette rubrique"></a></h2>
+<p>La description <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> est définie dans
+<code class="docutils literal notranslate"><span class="pre">five_bars_description/urdf/five_bars.ros2_control.xacro</span></code> et incluse
+conditionnellement dans <code class="docutils literal notranslate"><span class="pre">five_bars.urdf.xacro</span></code> via l’argument
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code> par défaut) :</p>
+<ul class="simple">
+<li><p><strong>Nom du système</strong> : <code class="docutils literal notranslate"><span class="pre">FiveBarsMujocoSystem</span></code> (<code class="docutils literal notranslate"><span class="pre">type=&quot;system&quot;</span></code>).</p></li>
+<li><p><strong>Plugin matériel</strong> : <code class="docutils literal notranslate"><span class="pre">five_bars_hardware/MujocoTopicSystem</span></code>.</p></li>
+<li><p><strong>Paramètres du plugin</strong> :</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">command_topic</span></code> : topic sur lequel <code class="docutils literal notranslate"><span class="pre">write()</span></code> publie le vecteur de
+consignes <code class="docutils literal notranslate"><span class="pre">[q1,</span> <span class="pre">q4]</span></code> vers <code class="docutils literal notranslate"><span class="pre">sim_node</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">state_topic</span></code> : topic <code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code> écouté par <code class="docutils literal notranslate"><span class="pre">read()</span></code>
+pour récupérer l’état renvoyé par MuJoCo.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">state_timeout</span></code> (<code class="docutils literal notranslate"><span class="pre">10.0</span></code> s) : délai maximal d’attente du premier message
+d’état du simulateur lors de l’activation du matériel.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">publish_only_on_change</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code>) : n’émet une nouvelle commande que si
+la consigne change, permettant la cohabitation avec l’interface à curseurs
+<code class="docutils literal notranslate"><span class="pre">slider_gui</span></code> sans écrasement permanent.</p></li>
+</ul>
+</li>
+</ul>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Tableau 4 </span><span class="caption-text">Interfaces matérielles des deux axes actionnés</span><a class="headerlink" href="#id2" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Liaison</p></th>
+<th class="head"><p>Interface de commande</p></th>
+<th class="head"><p>Interfaces d’état</p></th>
+<th class="head"><p>Bornes déclarées</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> (A1)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">position</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">effort</span></code></p></td>
+<td><p>0,5236 à 2,9671 rad (30° à 170°)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">joint_q4</span></code> (A5)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">position</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">effort</span></code></p></td>
+<td><p>0,1745 à 2,6180 rad (10° à 150°)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les bornes sont celles de la section <code class="docutils literal notranslate"><span class="pre">limits</span></code> du fichier <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>
+(angles absolus, en radians), pour des servomoteurs Dynamixel AX-12A.</p>
+<p>Ces bornes sont déclarées dans l’URDF mais ne sont pas appliquées : au lancement, <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> affiche le message <code class="docutils literal notranslate"><span class="pre">Command</span> <span class="pre">limits</span> <span class="pre">from</span> <span class="pre">URDF</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">ignored</span></code>. Le vrai robot dépasse d’ailleurs ces valeurs quand il dessine.</p>
+</section>
+<section id="controleurs-configures">
+<h2>Contrôleurs configurés<a class="headerlink" href="#controleurs-configures" title="Lien vers cette rubrique"></a></h2>
+<p>Le fichier <code class="docutils literal notranslate"><span class="pre">five_bars_bringup/config/controllers.yaml</span></code> configure le
+<code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> (<code class="docutils literal notranslate"><span class="pre">update_rate</span></code> de 100 Hz) ainsi que trois contrôleurs :</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">joint_state_broadcaster</span></code> (<code class="docutils literal notranslate"><span class="pre">joint_state_broadcaster/JointStateBroadcaster</span></code>),
+<em>actif au démarrage</em> :
+lit les interfaces d’état <code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code> et <code class="docutils literal notranslate"><span class="pre">effort</span></code> de
+<code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> et <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code>. L’option <code class="docutils literal notranslate"><span class="pre">use_local_topics:</span> <span class="pre">true</span></code> redirige sa
+publication vers <code class="docutils literal notranslate"><span class="pre">/joint_state_broadcaster/joint_states</span></code> plutôt que
+<code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>, évitant tout conflit avec le nœud <code class="docutils literal notranslate"><span class="pre">state_updater</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> (<code class="docutils literal notranslate"><span class="pre">forward_command_controller/ForwardCommandController</span></code>),
+<em>actif au démarrage</em> :
+transmet directement les consignes de position reçues sur son topic d’entrée
+vers les interfaces de commande <code class="docutils literal notranslate"><span class="pre">position</span></code> de <code class="docutils literal notranslate"><span class="pre">[joint_q1,</span> <span class="pre">joint_q4]</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">joint_trajectory_controller</span></code> (<code class="docutils literal notranslate"><span class="pre">joint_trajectory_controller/JointTrajectoryController</span></code>),
+<em>chargé inactif au démarrage</em> :
+spawner lancé avec l’option <code class="docutils literal notranslate"><span class="pre">--inactive</span></code>. Il est prévu pour le suivi de
+trajectoires temporelles (tracé de figures), avec
+<code class="docutils literal notranslate"><span class="pre">allow_partial_joints_goal:</span> <span class="pre">false</span></code> (une trajectoire doit viser les deux
+joints), <code class="docutils literal notranslate"><span class="pre">stopped_velocity_tolerance:</span> <span class="pre">0.05</span></code> (rad/s) et <code class="docutils literal notranslate"><span class="pre">goal_time:</span> <span class="pre">0.5</span></code> (s).</p></li>
+</ol>
+<p>Les deux contrôleurs de commande réclament les mêmes interfaces de commande :
+un seul peut être actif à la fois. Pour suivre des trajectoires, on active le
+<code class="docutils literal notranslate"><span class="pre">joint_trajectory_controller</span></code> à la place du <code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>switch_controllers<span class="w"> </span>--deactivate<span class="w"> </span>forward_position_controller<span class="w"> </span>--activate<span class="w"> </span>joint_trajectory_controller
+</pre></div>
+</div>
+</section>
+<section id="topics-et-format-des-consignes">
+<h2>Topics et format des consignes<a class="headerlink" href="#topics-et-format-des-consignes" title="Lien vers cette rubrique"></a></h2>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Tableau 5 </span><span class="caption-text">Principaux topics de la chaîne</span><a class="headerlink" href="#id3" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 28.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>Type de message</p></th>
+<th class="head"><p>Rôle et contenu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/forward_position_controller/commands</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td><p>Consignes articulaires <code class="docutils literal notranslate"><span class="pre">data:</span> <span class="pre">[q1,</span> <span class="pre">q4]</span></code> en <strong>radians</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/five_bars/joint_commands</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td><p>Commande transmise par <code class="docutils literal notranslate"><span class="pre">write()</span></code> au simulateur (alimentée aussi par <code class="docutils literal notranslate"><span class="pre">slider_gui</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/five_bars/sim/actuated_joint_states</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code></p></td>
+<td><p>État des 2 pivots motorisés renvoyé par MuJoCo, lu par <code class="docutils literal notranslate"><span class="pre">read()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/joint_state_broadcaster/joint_states</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code></p></td>
+<td><p>État brut des 2 pivots motorisés (<code class="docutils literal notranslate"><span class="pre">joint_q1</span></code>, <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/joint_states</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code></p></td>
+<td><p>État complet des 4 liaisons publié par <code class="docutils literal notranslate"><span class="pre">state_updater</span></code> pour TF et RViz.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lancement-et-tests-en-simulation">
+<h2>Lancement et tests en simulation<a class="headerlink" href="#lancement-et-tests-en-simulation" title="Lien vers cette rubrique"></a></h2>
+<p>La commande de lancement, à exécuter dans le conteneur Docker du workspace :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_bringup<span class="w"> </span>ros2_control_sim.launch.py
+</pre></div>
+</div>
+<p>Elle démarre le simulateur MuJoCo, <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code>, le
+<code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> avec ses contrôleurs, et <code class="docutils literal notranslate"><span class="pre">state_updater</span></code>. La simulation
+part de la configuration de référence (« home ») de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code> :
+<code class="docutils literal notranslate"><span class="pre">q1</span></code> = 90° et <code class="docutils literal notranslate"><span class="pre">q4</span></code> ≈ 65,9°.</p>
+<p>Les arguments se combinent, par exemple <code class="docutils literal notranslate"><span class="pre">gui:=true</span> <span class="pre">rviz:=true</span></code> :</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Tableau 6 </span><span class="caption-text">Arguments du fichier de lancement</span><a class="headerlink" href="#id4" title="Lien vers ce tableau"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 15.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Défaut</p></th>
+<th class="head"><p>Effet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_viewer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>ouvre le viewer 3D de MuJoCo (mettre <code class="docutils literal notranslate"><span class="pre">false</span></code> s’il ne s’affiche pas)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>lance l’interface à curseurs <code class="docutils literal notranslate"><span class="pre">slider_gui</span></code> sur le topic de commande</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rviz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>lance RViz avec la configuration <code class="docutils literal notranslate"><span class="pre">five_bars.rviz</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Vérifier l’état des contrôleurs et envoyer une consigne de test (en radians) :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Vérifier les contrôleurs chargés et leur état (active / inactive)</span>
+ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
+
+<span class="c1"># Vérifier les interfaces matérielles réclamées</span>
+ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_interfaces
+
+<span class="c1"># Envoyer une consigne ponctuelle [q1, q4] en radians</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/forward_position_controller/commands<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [2.2, 1.0]}"</span>
+</pre></div>
+</div>
+<p>La consigne d’exemple correspond à <code class="docutils literal notranslate"><span class="pre">q1</span></code> ≈ 126° et <code class="docutils literal notranslate"><span class="pre">q4</span></code> ≈ 57°, dans les
+débattements des deux moteurs. D’après le fichier de lancement,
+<code class="docutils literal notranslate"><span class="pre">joint_state_broadcaster</span></code> et <code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> doivent
+apparaître <code class="docutils literal notranslate"><span class="pre">active</span></code>, et <code class="docutils literal notranslate"><span class="pre">joint_trajectory_controller</span></code> <code class="docutils literal notranslate"><span class="pre">inactive</span></code>.</p>
+<p>Sorties observées en simulation (dans Docker) :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ros2 control list_controllers
+joint_trajectory_controller joint_trajectory_controller/JointTrajectoryController  inactive
+forward_position_controller forward_command_controller/ForwardCommandController    active
+joint_state_broadcaster     joint_state_broadcaster/JointStateBroadcaster          active
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ros2 control list_hardware_interfaces
+command interfaces
+        joint_q1/position [available] [claimed]
+        joint_q4/position [available] [claimed]
+state interfaces
+        joint_q1/effort
+        joint_q1/position
+        joint_q1/velocity
+        joint_q4/effort
+        joint_q4/position
+        joint_q4/velocity
+</pre></div>
+</div>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/ros2_control_rviz.png"><img alt="../_images/ros2_control_rviz.png" src="../_images/ros2_control_rviz.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 23 </span><span class="caption-text">RViz pendant la simulation, après l’envoi de la consigne <code class="docutils literal notranslate"><span class="pre">[2.2,</span> <span class="pre">1.0]</span></code>.</span><a class="headerlink" href="#id5" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="transition-vers-le-robot-reel">
+<h2>Transition vers le robot réel<a class="headerlink" href="#transition-vers-le-robot-reel" title="Lien vers cette rubrique"></a></h2>
+<p>Sur le vrai robot, le plugin <code class="docutils literal notranslate"><span class="pre">five_bars_hardware/MujocoTopicSystem</span></code> et les
+contrôleurs ne changent pas. Le nœud <code class="docutils literal notranslate"><span class="pre">ax12_node</span></code> (paquet <code class="docutils literal notranslate"><span class="pre">five_bars_robot</span></code>)
+remplace le simulateur <code class="docutils literal notranslate"><span class="pre">sim_node</span></code> : il parle aux servomoteurs AX-12A et utilise
+les mêmes topics.</p>
+<ul class="simple">
+<li><p><strong>Ce qui change</strong> : <code class="docutils literal notranslate"><span class="pre">ax12_node</span></code> prend la place de <code class="docutils literal notranslate"><span class="pre">sim_node</span></code>. Il reçoit les
+consignes sur <code class="docutils literal notranslate"><span class="pre">/five_bars/joint_commands</span></code> et publie l’état des deux moteurs
+sur <code class="docutils literal notranslate"><span class="pre">/five_bars/sim/actuated_joint_states</span></code>.</p></li>
+<li><p><strong>Ce qui reste identique</strong> : le plugin <code class="docutils literal notranslate"><span class="pre">MujocoTopicSystem</span></code>, le
+<code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> et les contrôleurs.</p></li>
+</ul>
+<p>On lance le robot réel avec <code class="docutils literal notranslate"><span class="pre">ros2_control_real.launch.py</span></code> (paquet
+<code class="docutils literal notranslate"><span class="pre">five_bars_bringup</span></code>) :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_bringup<span class="w"> </span>ros2_control_real.launch.py
+</pre></div>
+</div>
+<p>Le matériel du robot est décrit dans la page <a class="reference internal" href="p50s01_material_description.html"><span class="doc">Description du matériel de la plateforme système 5 barres</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p50s04_kinematics.html" class="btn btn-neutral float-left" title="Modèles géométriques du système 5 barres" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html" class="btn btn-neutral float-right" title="Ubuntu &amp; RPi &amp; ROS2" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
